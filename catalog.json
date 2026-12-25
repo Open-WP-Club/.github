@@ -379,8 +379,8 @@
       "type": "plugin",
       "description": "Automatically synchronize products, stock levels, and inventory from your main WooCommerce store to multiple remote WooCommerce stores. Built from the ground up as a standalone solution with enterprise-grade features.",
       "repo_url": "https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce",
-      "version": "6.0.0",
-      "release_url": "https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce/releases/tag/6.0.0",
+      "version": "6.1.1",
+      "release_url": "https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce/releases/tag/6.1.1",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -392,9 +392,9 @@
         "woocommerce-sync",
         "wordpress-plugin"
       ],
-      "stars": 0,
+      "stars": 1,
       "forks": 1,
-      "featured": false
+      "featured": true
     },
     {
       "repo_name": "opengraph-svg-generator-wp",
@@ -659,7 +659,7 @@
       ],
       "stars": 1,
       "forks": 0,
-      "featured": true
+      "featured": false
     },
     {
       "repo_name": "smart-product-export-woo",
