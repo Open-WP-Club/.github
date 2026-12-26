@@ -84,4 +84,18 @@ runs:
         GH_REPO: ${{ github.repository }}
         TAG: ${{ inputs.tag }}
         FILE: ${{ steps.package.outputs.file }}
-      run: gh release upload "$TAG" "$FILE" "$FILE.sha256" --clobber
+      run: |
+        set -euo pipefail
+        # Asset names are case-insensitive: an asset that differs from the
+        # standard name only in case (my-Plugin.zip vs my-plugin.zip) blocks
+        # the upload. Plugin Hub matches the name exactly, so replace it.
+        gh api "repos/$GH_REPO/releases/tags/$TAG" --jq '.assets[] | "\(.id) \(.name)"' |
+          while read -r id name; do
+            for wanted in "$FILE" "$FILE.sha256"; do
+              if [ "$name" != "$wanted" ] && [ "${name,,}" = "${wanted,,}" ]; then
+                echo "Replacing $name with $wanted"
+                gh api -X DELETE "repos/$GH_REPO/releases/assets/$id"
+              fi
+            done
+          done
+        gh release upload "$TAG" "$FILE" "$FILE.sha256" --clobber
