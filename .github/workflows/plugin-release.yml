@@ -25,10 +25,11 @@ name: Plugin release package
 # has runtime dependencies or the plugin loads vendor/autoload.php, and
 # vendor/ is not committed.
 #
-# A plugin released by pushing a tag creates the release in a job of its own
-# and calls this workflow after it (see scripts/README.md). The build command
+# A plugin released by pushing a tag passes create-release: true, and the
+# workflow creates the GitHub release once the zip is built. The build command
 # gets the version in PLUGIN_VERSION (the tag without a leading v), to stamp it
-# into the plugin files.
+# into the plugin files. Checks that must pass first go in jobs the caller's
+# package job needs (see scripts/README.md).
 
 on:
   workflow_call:
@@ -57,6 +58,28 @@ on:
         required: false
         type: boolean
         default: false
+      require-files:
+        description: >-
+          Paths, one per line, relative to the plugin folder, that the zip
+          must hold, such as build output.
+        required: false
+        type: string
+        default: ''
+      create-release:
+        description: >-
+          Create the GitHub release for the tag when there is none, after the
+          zip is built: for plugins released by pushing a tag.
+        required: false
+        type: boolean
+        default: false
+      release-notes:
+        description: >-
+          Notes of a release this workflow creates: generate (GitHub's notes
+          from pull requests) or commits (the commits since the previous
+          version tag, without .github and tests changes).
+        required: false
+        type: string
+        default: generate
       repackage:
         description: >-
           Publish the release's existing zip ({repository}.zip, else its only
@@ -74,13 +97,21 @@ jobs:
       id-token: write
       attestations: write
     timeout-minutes: 15
+    # One package per release at a time: a tag push and a manual run of the
+    # same tag must not upload over each other.
+    concurrency:
+      group: plugin-release-${{ github.repository }}-${{ inputs.tag }}
+      cancel-in-progress: false
 
     steps:
       - name: Check out the release tag
+        if: ${{ !inputs.repackage }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
+          # Release notes from commits need the history and the other tags.
+          fetch-depth: ${{ (inputs.create-release && inputs.release-notes == 'commits') && '0' || '1' }}
 
       - name: Reuse the published zip
         if: inputs.repackage
@@ -206,7 +237,10 @@ jobs:
           /jest.config.js
           /patchwork.json
           /gulpfile.js
-          /playwright.config.*
+          /playwright*.config.*
+          /playwright-report
+          /test-results
+          /infection
           /docker-compose.yml
           /Dockerfile
           /CLAUDE.md
@@ -223,6 +257,71 @@ jobs:
           rsync -a --exclude-from="$RUNNER_TEMP/exclude" ./ "$RUNNER_TEMP/build/$FOLDER/"
           (cd "$RUNNER_TEMP/build" && zip -qr -X "$RUNNER_TEMP/package.zip" "$FOLDER")
           unzip -Z1 "$RUNNER_TEMP/package.zip" | head -40
+
+      - name: Check the plugin zip
+        if: ${{ !inputs.repackage }}
+        env:
+          FOLDER: ${{ inputs.plugin-folder || github.event.repository.name }}
+          REQUIRE_FILES: ${{ inputs.require-files }}
+        run: |
+          set -euo pipefail
+          unzip -Z1 "$RUNNER_TEMP/package.zip" > "$RUNNER_TEMP/files"
+          # Development folders never belong in an installed plugin.
+          if grep -E '(^|/)(node_modules|\.git|\.github)/' "$RUNNER_TEMP/files" | head -5 | grep .; then
+            echo "::error::The zip holds development folders (above); add them to .distignore"
+            exit 1
+          fi
+          missing=0
+          while IFS= read -r path; do
+            path="${path#"${path%%[![:space:]]*}"}"; path="${path%"${path##*[![:space:]]}"}"
+            [ -z "$path" ] && continue
+            if ! grep -qxF "$FOLDER/$path" "$RUNNER_TEMP/files"; then
+              echo "::error::The zip has no $FOLDER/$path"
+              missing=1
+            fi
+          done <<< "$REQUIRE_FILES"
+          exit "$missing"
+
+      - name: Create the release
+        if: ${{ !inputs.repackage && inputs.create-release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          NOTES: ${{ inputs.release-notes }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          # A release made by hand already exists when the tag push arrives.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG exists"
+            exit 0
+          fi
+          case "$NOTES" in
+            generate)
+              gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes
+              ;;
+            commits)
+              file=$(grep -lE '^[ \t/*#@]*Plugin Name:' ./*.php | head -n1)
+              name=$(sed -nE 's/^[ \t/*#@]*Plugin Name:[ \t]*(.*[^ \t\r]).*/\1/p' "$file" | head -n1)
+              # The version tag sorted just below this one.
+              prev=$(git tag --list --sort=-version:refname | grep -E '^v?[0-9]+(\.[0-9]+)*$' |
+                awk -v tag="$TAG" 'found { print; exit } $0 == tag { found = 1 }')
+              {
+                echo "## $name $TAG"
+                echo
+                git log --no-merges --pretty=format:'- %s' "${prev:+$prev..}$TAG" -- . ':!.github' ':!tests'
+                echo
+                echo
+                echo "### Installation"
+                echo "Download \`$REPO_NAME.zip\` and upload it via **Plugins → Add New → Upload Plugin**."
+              } > "$RUNNER_TEMP/notes.md"
+              gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+              ;;
+            *)
+              echo "::error::release-notes must be generate or commits, not $NOTES"
+              exit 1
+              ;;
+          esac
 
       - name: Publish the package
         uses: Open-WP-Club/.github/actions/publish-plugin-package@main

@@ -109,6 +109,13 @@ publish those files:
   - `plugin-folder`: the zip's top folder, when sites have the plugin in a
     folder other than the repository name.
   - `check-version`: fail when the plugin's `Version:` header is not the tag.
+  - `require-files`: paths, one per line, the zip must hold (build output).
+    Every zip is also refused when it holds `node_modules/`, `.git/` or
+    `.github/`.
+  - `create-release`: create the GitHub release once the zip is built, for
+    plugins released by pushing a tag; `release-notes` is `generate`
+    (GitHub's notes) or `commits` (the commits since the previous version
+    tag).
 - `actions/publish-plugin-package`, the publishing step on its own, for
   plugins whose release workflow builds the zip itself. It checks that the zip
   holds one plugin folder with a plugin header, names it `{repository}.zip`,
@@ -153,7 +160,7 @@ jobs:
     uses: Open-WP-Club/.github/.github/workflows/plugin-release.yml@main
 ```
 
-A plugin released by pushing a tag creates the release first:
+A plugin released by pushing a tag lets the workflow create the release:
 
 ```yaml
 on:
@@ -171,27 +178,18 @@ permissions:
   attestations: write
 
 jobs:
-  release:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes
   package:
-    needs: release
-    if: ${{ !cancelled() && needs.release.result != 'failure' }}
     uses: Open-WP-Club/.github/.github/workflows/plugin-release.yml@main
     with:
       tag: ${{ inputs.tag || github.ref_name }}
+      create-release: ${{ github.event_name == 'push' }}
 ```
 
-A plugin whose build the workflow cannot do (its own build script, release
-notes from the commits) adds, after the step that creates the zip (with the
-same three permissions on the job):
+Every plugin uses the shared workflow. When one needs something it cannot
+do, add it to the workflow as an input rather than a release workflow of the
+plugin's own. The publishing action alone remains for a build outside it,
+after the step that creates the zip (with the same three permissions on the
+job):
 
 ```yaml
 - uses: Open-WP-Club/.github/actions/publish-plugin-package@main
