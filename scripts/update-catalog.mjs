@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { githubGraphqlRequest } from './github-api.mjs';
 import { buildProductCatalog } from './product-catalog.mjs';
+import { applyReleaseMetadata, collectRequirements } from './release-metadata.mjs';
 import { refreshSponsorship } from './sponsorship-feed.mjs';
 import { renderProfileReadme } from './profile-readme.mjs';
 
@@ -13,7 +14,14 @@ if (!token || !organization) {
 const query = `
   query PluginCatalog($organization: String!, $after: String) {
     organization(login: $organization) {
-      repositories(first: 100, after: $after, orderBy: {field: NAME, direction: ASC}) {
+      repositories(
+        first: 100
+        after: $after
+        isFork: false
+        isArchived: false
+        privacy: PUBLIC
+        orderBy: {field: NAME, direction: ASC}
+      ) {
         nodes {
           name
           description
@@ -25,7 +33,7 @@ const query = `
           forkCount
           primaryLanguage { name }
           repositoryTopics(first: 20) { nodes { topic { name } } }
-          latestRelease { tagName url }
+          latestRelease { tagName url releaseAssets(first: 20) { nodes { name digest } } }
         }
         pageInfo { hasNextPage endCursor }
       }
@@ -48,6 +56,23 @@ do {
 
 const overrides = JSON.parse(await readFile('data/product-overrides.json', 'utf8'));
 const catalog = buildProductCatalog(repositories, overrides);
+
+const REQUIREMENTS_FILE = 'data/release-metadata.json';
+let knownRequirements = {};
+try { knownRequirements = JSON.parse(await readFile(REQUIREMENTS_FILE, 'utf8')); } catch { /* First run. */ }
+const plugins = new Set(catalog.products.filter(({ type }) => type === 'plugin').map(({ repo_name }) => repo_name));
+const releases = repositories
+  .filter(({ name, latestRelease }) => plugins.has(name) && latestRelease?.tagName)
+  .map(({ name, latestRelease }) => ({ name, tag: latestRelease.tagName }));
+const requirements = await collectRequirements(
+  releases,
+  knownRequirements,
+  (text) => githubGraphqlRequest(text, {}, token),
+  organization,
+);
+console.log(`Read the requirements of ${releases.length} plugin releases with ${requirements.queries} extra GraphQL queries`);
+applyReleaseMetadata(catalog, repositories, requirements.cache, overrides);
+await writeFile(REQUIREMENTS_FILE, `${JSON.stringify(requirements.cache, null, 2)}\n`, 'utf8');
 
 let previousSponsorship;
 try { previousSponsorship = JSON.parse(await readFile('catalog.json', 'utf8')).sponsorship; } catch { /* First catalog generation. */ }

@@ -6,12 +6,35 @@ so there are no runtime packages to install or audit.
 
 ## Product catalog
 
-`update-catalog.mjs` uses a paginated GraphQL query to fetch up to 100
-repositories per API call, then writes the shared `catalog.json` and refreshes
-the generated sections in `profile/README.md`. The weekly traffic job runs this
-reconciliation every week, so a new release tag in any repository is picked up
-within a week at most without any per-repository setup. It can also be run
-manually from the product catalog workflow for an immediate refresh.
+`update-catalog.mjs` uses a paginated GraphQL query to fetch up to 100 public,
+non-fork, non-archived repositories per API call, then writes the shared
+`catalog.json` and refreshes the generated sections in `profile/README.md`. The
+product catalog workflow runs it every hour, so a new release reaches Plugin Hub
+sites within the hour without any per-repository setup; a run without changes
+costs one GraphQL query and commits nothing. The weekly traffic job runs it as
+well, and it can be run manually for an immediate refresh.
+
+For plugins, the catalog also carries what Plugin Hub uses to verify and gate a
+release (`scripts/release-metadata.mjs`):
+
+- `sha256`: the digest GitHub computed for the package Plugin Hub installs,
+  `{repository}.zip` or the release's only .zip asset. It arrives with the same
+  query, so it costs nothing. Releases with several .zip assets, or with only
+  the source zipball, get no checksum, because it could describe another file.
+- `requires`, `tested`, `requires_php`: read from `readme.txt` at the release
+  tag, or from the plugin file header when there is no readme.txt. Each
+  release is read once; `data/release-metadata.json` remembers it, so later
+  runs send no extra request until a new release is published.
+- `yanked`, `abandoned`, `replaced_by`, and corrections of the requirements
+  come from `data/product-overrides.json`, for example:
+
+```json
+"demo-plugin": {
+  "yanked": { "1.4.0": "Deletes settings on update; use 1.4.1." },
+  "abandoned": "No longer developed.",
+  "replaced_by": "better-demo-plugin"
+}
+```
 
 ```sh
 GITHUB_TOKEN="$(gh auth token)" ORGANIZATION=Open-WP-Club \
@@ -64,7 +87,8 @@ The GitHub App should be installed only on `Open-WP-Club/.github` with
 token is short-lived and automatically revoked after the job. The catalog
 action uses the existing release runner, updates the product's `catalog.json`
 row, makes no catalog read API requests, and retries a rebased push if two
-releases update concurrently.
+releases update concurrently. It drops the previous release's `sha256` and
+requirements; the next hourly run adds those of the new release.
 
 ## Traffic tracking
 
@@ -75,8 +99,7 @@ avoid double-counting overlapping weekly windows.
 
 The default workflow token can list public repositories but normally cannot
 read organization-wide traffic. Add a `WORKFLOW_TOKEN` repository secret with
-access to the organization's repositories to enable clone, view, and referrer
-metrics. The workflow falls back to `github.token` when the secret is absent.
+access to the organization's repositories to enable clone and view metrics. The workflow falls back to `github.token` when the secret is absent.
 
 Run the local checks with:
 

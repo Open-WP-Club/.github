@@ -2,7 +2,9 @@ name: Update product catalog and profile
 
 on:
   schedule:
-    - cron: '31 5 * * *'
+    # Hourly, so a release reaches Plugin Hub sites within the hour. A run
+    # without new releases costs one GraphQL query and commits nothing.
+    - cron: '31 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   update-catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
@@ -35,14 +37,14 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          if git diff --quiet -- catalog.json profile/README.md; then
+          if git diff --quiet -- catalog.json profile/README.md data/release-metadata.json; then
             echo "The product catalog and profile are already current"
             exit 0
           fi
 
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add catalog.json profile/README.md
+          git add catalog.json profile/README.md data/release-metadata.json
           git commit -m "Update product catalog and profile"
           git pull --rebase
           git push

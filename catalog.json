@@ -93,7 +93,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "3.1",
+      "tested": "4.4.2"
     },
     {
       "repo_name": "better-viewer-fluent-forms",
@@ -108,7 +110,9 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "5c2e16233a702b9491af699e74be273878a8eb739667ef4285069b250237ebde",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "Bulk-Order-Editor",
@@ -132,7 +136,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "disable-gutenberg-for-wp",
@@ -162,7 +168,10 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "6c2f85b38751dcd4670ceb9374f3c411e9a15a550b92f1fc555b640251392b8d",
+      "requires": "6.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "FulFill-for-WooCommerce",
@@ -211,7 +220,10 @@
       ],
       "stars": 5,
       "forks": 1,
-      "featured": true
+      "featured": true,
+      "sha256": "e524ebe17838da042ef8213fa25a7977f1b4112cfb6859ec3190a217e8e0b28c",
+      "requires": "5.0",
+      "requires_php": "7.0"
     },
     {
       "repo_name": "Gravity-Forms-Shopify-Integration",
@@ -234,7 +246,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "5.0",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "inventory-alerts-woo",
@@ -252,7 +266,11 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "37d26b4c639497cd36ab0eaa2f82657213b4bef7f85238fa2f45f76bf8d81fed",
+      "requires": "5.8",
+      "tested": "7.1",
+      "requires_php": "8.1"
     },
     {
       "repo_name": "inventory-insights-woocommerce",
@@ -274,7 +292,11 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "774154e04d78c6557a383b6cd4f6d567965461ba3b110ebda0284913399848fb",
+      "requires": "5.0",
+      "tested": "7.1",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "Last-User-Orders-by-Roles",
@@ -294,7 +316,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "llms-txt-for-wp",
@@ -315,7 +339,10 @@
       ],
       "stars": 1,
       "forks": 0,
-      "featured": true
+      "featured": true,
+      "sha256": "609aab55c4bcd11a9ebb5ef4a7704351dc1560af3805a3f3f7a640594faae503",
+      "requires": "6.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "local-pickup-woocommerce",
@@ -336,7 +363,10 @@
       ],
       "stars": 1,
       "forks": 1,
-      "featured": true
+      "featured": true,
+      "sha256": "a028bd5efec354c16db99ae162b263373cdc10f5b2d8cb7013a86be4e1fab683",
+      "requires": "6.5",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "logo-link-wp",
@@ -356,7 +386,11 @@
       ],
       "stars": 1,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "6a95e34b24c26f8232ccd1de12089eb2a49a245f7a9dd4be48f500ac4149c8a6",
+      "requires": "6.0",
+      "tested": "6.9",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "mu-plugin",
@@ -394,7 +428,11 @@
       ],
       "stars": 1,
       "forks": 1,
-      "featured": true
+      "featured": true,
+      "sha256": "bb24748d08ec28292b1290f295fd69ee66f027300884e633a3034e52ce522721",
+      "requires": "5.8",
+      "tested": "7.1.4",
+      "requires_php": "8.3"
     },
     {
       "repo_name": "opengraph-svg-generator-wp",
@@ -439,7 +477,10 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "5.0",
+      "tested": "6.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "order-printing-woocommerce",
@@ -454,7 +495,10 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "04860d93fd753ce7f98a5eda4d199dc03481b68a5f9ffc4173c8c2f72ab3beae",
+      "requires": "6.0",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "payment-method-highlighter-for-wooCommerce",
@@ -474,7 +518,11 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "aee5476aaf008ebad55333de356782641316b528264c57c4a449c2b91f40903e",
+      "requires": "6.5",
+      "tested": "7.0",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "phone-order-woo",
@@ -489,7 +537,11 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "49a10823499adcaab3ecaa1227510bcafda488088043b55d6b1f13a366ffa17c",
+      "requires": "6.9",
+      "tested": "7.1.4",
+      "requires_php": "8.0"
     },
     {
       "repo_name": "plugin-hub",
@@ -497,14 +549,18 @@
       "type": "plugin",
       "description": "Plugin Hub is Open WP Club official way of installing/updating plugins from their official repos.",
       "repo_url": "https://github.com/Open-WP-Club/plugin-hub",
-      "version": "1.8.0",
-      "release_url": "https://github.com/Open-WP-Club/plugin-hub/releases/tag/1.8.0",
+      "version": "1.9.0",
+      "release_url": "https://github.com/Open-WP-Club/plugin-hub/releases/tag/1.9.0",
       "platforms": [],
       "language": "PHP",
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "ba639387f6464c683666289d30af5c60a915b2bc09c453e15c856476c2c1c3a0",
+      "requires": "6.5",
+      "tested": "7.2",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "plugins-showcase-wp",
@@ -532,14 +588,18 @@
       "type": "plugin",
       "description": "A WordPress plugin that adds a priority processing and express shipping option to WooCommerce checkout, allowing customers to pay an additional fee for faster order handling.",
       "repo_url": "https://github.com/Open-WP-Club/Priority-Processing-WooCommerce",
-      "version": "1.9.2",
-      "release_url": "https://github.com/Open-WP-Club/Priority-Processing-WooCommerce/releases/tag/1.9.2",
+      "version": "1.10.0",
+      "release_url": "https://github.com/Open-WP-Club/Priority-Processing-WooCommerce/releases/tag/1.10.0",
       "platforms": [],
       "language": "PHP",
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "b669cd4e1282ff2d0e519540dff807291023b552a1d1d81c5817c2b7c4c28a30",
+      "requires": "6.9",
+      "tested": "7.2",
+      "requires_php": "8.1"
     },
     {
       "repo_name": "product-health-check-woocommerce",
@@ -560,7 +620,10 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "8fa3d8cecaf5ef1eaecbfb2a7abb6274092cb2f322b62fe2320bb8a088098250",
+      "requires": "5.8",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "PurgeKit",
@@ -582,7 +645,11 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "5bdb85e6f650aab346146fb551fa93d6f018c9aeb2bf1da515e75c3eca15c2e6",
+      "requires": "6.6",
+      "tested": "7.1",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "rank-math-automation-wp",
@@ -618,7 +685,10 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.0",
+      "tested": "6.6.2",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "security-checker",
@@ -659,7 +729,10 @@
       ],
       "stars": 1,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "080096f121fe91d5a0eb987076016b55371b7be5c5cc5d3e1b867261b5ca316a",
+      "requires": "6.7",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "smart-product-export-woo",
@@ -674,7 +747,11 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "ab5dcc96dd505e702428aee39ecffc8cc0223fd37227283c422d098974bc55c0",
+      "requires": "5.8",
+      "tested": "6.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "spam-user-detective-wp",
@@ -689,7 +766,11 @@
       "topics": [],
       "stars": 1,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "5371dec79ef048c5ed5e063c58c990e61150c2f21b45742cb077726900665599",
+      "requires": "5.0",
+      "tested": "7.1",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "StageGuard",
@@ -709,7 +790,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.4",
+      "requires_php": "8.1"
     },
     {
       "repo_name": "static-export-wp",
@@ -774,7 +857,10 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "58191af2a9c92e700a287a021965ffb84e1df63061a24d4863a978a13cc5b37e",
+      "requires": "6.3",
+      "requires_php": "8.0"
     },
     {
       "repo_name": "team-manager-wordPress",
@@ -789,7 +875,9 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.9",
+      "requires_php": "8.3"
     },
     {
       "repo_name": "User-Self-Delete",
@@ -804,7 +892,11 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "becb434a2eb0a15d668b048d1390e6b691037a055c7e9fb5204bab0ed008b4f9",
+      "requires": "6.4",
+      "tested": "6.8",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "WC-Pre-order",
@@ -823,7 +915,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "WooCommerce-Phone-Number-Validator",
@@ -838,7 +932,10 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.0",
+      "tested": "6.6.2",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "WP-File-Visibility-Manager",
@@ -879,7 +976,10 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.0",
+      "tested": "6.6.2",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "wp-internal-linking",
@@ -894,7 +994,10 @@
       "topics": [],
       "stars": 1,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.0",
+      "tested": "6.6.1",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "wp-sanitize",
@@ -914,7 +1017,10 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "6.0",
+      "tested": "6.6.1",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "wp-simple-order-history",
@@ -934,7 +1040,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "requires": "5.8",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "WP-User-Blocking",
@@ -991,7 +1099,7 @@
         "name": "MGKNeT",
         "url": "https://mgknet.com/",
         "description": "WordPress, WooCommerce and business automation.",
-        "logoData": "data:image/png;base64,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",
+        "logoData": "data:image/png;base64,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",
         "active": true,
         "priority": 10,
         "startsAt": "2026-10-12T00:00:00Z",

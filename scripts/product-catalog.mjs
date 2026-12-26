@@ -121,7 +121,14 @@ export function updateCatalogRelease(content, repositoryName, tagName, releaseUr
   const product = catalog.products.find(({ repo_name }) => repo_name === repositoryName);
   if (!product) return { content, product: null };
 
-  product.version = tagName?.replace(/^v/i, '') || 'N/A';
+  const version = tagName?.replace(/^v/i, '') || 'N/A';
+  if (product.version !== version) {
+    // The checksum and requirements describe the previous release; the next
+    // full reconciliation reads them for the new one.
+    delete product.sha256;
+    for (const key of ['requires', 'tested', 'requires_php']) delete product[key];
+  }
+  product.version = version;
   if (releaseUrl) product.release_url = releaseUrl;
   return { content: `${JSON.stringify(catalog, null, 2)}\n`, product };
 }

@@ -41,16 +41,22 @@ export async function githubRequest(path, token, { allowNotFound = false } = {})
   return response.json();
 }
 
-export async function githubGraphqlRequest(query, variables, token) {
-  const response = await fetch(`${API_ROOT}/graphql`, {
-    method: 'POST',
-    headers: {
-      ...apiHeaders(token),
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ query, variables }),
-    signal: AbortSignal.timeout(30_000),
-  });
+export async function githubGraphqlRequest(query, variables, token, { attempts = 3, request = fetch } = {}) {
+  let response;
+  for (let attempt = 1; ; attempt += 1) {
+    response = await request(`${API_ROOT}/graphql`, {
+      method: 'POST',
+      headers: {
+        ...apiHeaders(token),
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, variables }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    // GitHub answers GraphQL with 502/503/504 when a query times out on its side.
+    if (response.status < 500 || attempt >= attempts) break;
+    await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+  }
 
   if (!response.ok) {
     const body = await response.text();

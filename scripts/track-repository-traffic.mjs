@@ -68,13 +68,12 @@ async function getOptionalTraffic(repository, endpoint, fallback) {
 }
 
 async function getRepositoryData(repository) {
-  const [clones, views, referrers] = await Promise.all([
+  const [clones, views] = await Promise.all([
     getOptionalTraffic(repository, 'clones?per=day', { count: 0, uniques: 0, clones: [] }),
     getOptionalTraffic(repository, 'views?per=day', { count: 0, uniques: 0, views: [] }),
-    getOptionalTraffic(repository, 'popular/referrers', []),
   ]);
 
-  return { repository, clones, views, referrers };
+  return { repository, clones, views };
 }
 
 function addDailyCounts(target, entries = []) {
