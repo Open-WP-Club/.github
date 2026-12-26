@@ -1,0 +1,26 @@
+name: Install a plugin's runtime dependencies
+description: >-
+  Install the Composer packages a WordPress plugin needs at run time, as its
+  release zip ships them: production dependencies only, with an optimized
+  autoloader. Nothing happens when vendor/ is committed, or when composer.json
+  lists no runtime dependencies and the plugin does not load
+  vendor/autoload.php. Used by the plugin-release and plugin-check workflows.
+
+runs:
+  using: composite
+  steps:
+    - name: Install Composer runtime dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ ! -f composer.json ]; then
+          echo "No composer.json"
+        elif [ -f vendor/autoload.php ]; then
+          echo "vendor/ is committed"
+        elif jq -e '(.require // {}) | keys | map(select(. != "php" and (startswith("ext-") | not))) | length > 0' composer.json >/dev/null ||
+          grep -rqs --include='*.php' --exclude-dir=vendor --exclude-dir=tests --exclude-dir=node_modules 'vendor/autoload\.php' .; then
+          # Runtime dependencies, or the plugin loads Composer's autoloader.
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+        else
+          echo "No runtime Composer dependencies"
+        fi

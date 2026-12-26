@@ -198,6 +198,34 @@ job):
     tag: ${{ github.event.release.tag_name }}
 ```
 
+## Plugin Check
+
+`.github/workflows/plugin-check.yml` runs the official WordPress.org Plugin
+Check (security, performance and general categories) for every plugin. It
+installs the Composer runtime dependencies first, like the release zip
+(`actions/install-plugin-dependencies`, shared with the release workflow), so
+the plugin activates, and checks the text domain against the plugin's
+`Text Domain` header. A plugin calls it from `.github/workflows/plugin-check.yml`:
+
+```yaml
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  plugin-check:
+    uses: Open-WP-Club/.github/.github/workflows/plugin-check.yml@main
+    with:
+      advisory: true # until the existing findings are fixed
+```
+
+Inputs: `advisory` (report without failing), `strict` (warnings fail too),
+`ignore-warnings`, `slug`, `exclude-directories`, `exclude-files`. Remove
+`advisory` once a plugin's findings are fixed, so new ones fail the run.
+
 ## Traffic tracking
 
 `track-repository-traffic.mjs` updates `stats.csv` and `traffic-state.json`.

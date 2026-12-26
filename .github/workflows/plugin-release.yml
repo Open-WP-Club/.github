@@ -138,19 +138,8 @@ jobs:
           mv "$source" "$RUNNER_TEMP/package.zip"
 
       - name: Install Composer runtime dependencies
-        if: ${{ !inputs.repackage && hashFiles('composer.json') != '' }}
-        run: |
-          set -euo pipefail
-          if [ -f vendor/autoload.php ]; then
-            echo "vendor/ is committed"
-          elif jq -e '(.require // {}) | keys | map(select(. != "php" and (startswith("ext-") | not))) | length > 0' composer.json >/dev/null; then
-            composer install --no-dev --optimize-autoloader --no-interaction --no-progress
-          elif grep -rqs --include='*.php' --exclude-dir=vendor --exclude-dir=tests --exclude-dir=node_modules 'vendor/autoload\.php' .; then
-            # No dependencies, but the plugin loads Composer's class autoloader.
-            composer install --no-dev --optimize-autoloader --no-interaction --no-progress
-          else
-            echo "No runtime Composer dependencies"
-          fi
+        if: ${{ !inputs.repackage }}
+        uses: Open-WP-Club/.github/actions/install-plugin-dependencies@main
 
       - name: Set up Node.js
         if: ${{ !inputs.repackage && inputs.build-command != '' }}

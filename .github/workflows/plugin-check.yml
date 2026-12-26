@@ -1,0 +1,110 @@
+name: Plugin Check
+
+# Reusable workflow: runs the official WordPress.org Plugin Check
+# (wordpress/plugin-check-action) on a plugin, with its Composer runtime
+# dependencies installed as the release zip ships them, so the plugin
+# activates. Call it from a plugin repository:
+#
+#   on:
+#     push:
+#       branches: [main, master]
+#     pull_request:
+#       branches: [main, master]
+#     workflow_dispatch:
+#   jobs:
+#     plugin-check:
+#       uses: Open-WP-Club/.github/.github/workflows/plugin-check.yml@main
+#
+# The plugins are released on GitHub, not in the WordPress.org directory, so
+# the plugin_repo category (readme.txt format, trademarks, updater) is not
+# checked; security, performance and general are.
+
+on:
+  workflow_call:
+    inputs:
+      slug:
+        description: >-
+          Plugin slug the text domain is checked against. Defaults to the
+          plugin's Text Domain header, else the repository name.
+        required: false
+        type: string
+        default: ''
+      strict:
+        description: Fail on warnings too, not only errors.
+        required: false
+        type: boolean
+        default: false
+      advisory:
+        description: >-
+          Report the findings as annotations without failing the run, for
+          plugins whose existing findings are not fixed yet.
+        required: false
+        type: boolean
+        default: false
+      ignore-warnings:
+        description: Report errors only.
+        required: false
+        type: boolean
+        default: false
+      exclude-directories:
+        description: Comma-separated directories not to check.
+        required: false
+        type: string
+        default: 'vendor,tests,node_modules,.github,build,dist,coverage'
+      exclude-files:
+        description: Comma-separated files not to check, such as tool configs.
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    # A newer push to the same branch or pull request replaces the run.
+    concurrency:
+      group: plugin-check-${{ github.repository }}-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The check activates the plugin from the checkout: its classes must load.
+      - name: Install Composer runtime dependencies
+        uses: Open-WP-Club/.github/actions/install-plugin-dependencies@main
+
+      - name: Find the slug
+        id: slug
+        env:
+          SLUG: ${{ inputs.slug }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SLUG" ]; then
+            # The text domain is what the plugin's translation calls use.
+            file=$(grep -lE '^[ \t/*#@]*Plugin Name:' ./*.php | head -n1 || true)
+            if [ -n "$file" ]; then
+              SLUG=$(sed -nE 's/^[ \t/*#@]*Text Domain:[ \t]*([^ \t\r]+).*/\1/p' "$file" | head -n1)
+            fi
+          fi
+          echo "slug=${SLUG:-$REPO_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Checking as ${SLUG:-$REPO_NAME}"
+
+      - name: Run WordPress Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        continue-on-error: ${{ inputs.advisory }}
+        with:
+          slug: ${{ steps.slug.outputs.slug }}
+          strict: ${{ inputs.strict }}
+          ignore-warnings: ${{ inputs.ignore-warnings }}
+          exclude-directories: ${{ inputs.exclude-directories }}
+          exclude-files: ${{ inputs.exclude-files }}
+          categories: |
+            security
+            performance
+            general
