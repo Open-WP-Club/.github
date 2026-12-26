@@ -90,6 +90,59 @@ row, makes no catalog read API requests, and retries a rebased push if two
 releases update concurrently. It drops the previous release's `sha256` and
 requirements; the next hourly run adds those of the new release.
 
+## Plugin release packages
+
+Plugin Hub installs `{repository}.zip` from a release and verifies it against
+`{repository}.zip.sha256` and the catalog's `sha256`; with the optional
+attestation check it also verifies the build provenance. Two shared pieces
+publish those files:
+
+- `.github/workflows/plugin-release.yml`, a reusable workflow that builds the
+  plugin from the release tag (files minus `.distignore`, or minus a default
+  list of development files; Composer runtime dependencies; an optional
+  `build-command`) and publishes it. With `repackage: true` it publishes the
+  release's existing .zip asset under the standard name instead.
+- `actions/publish-plugin-package`, the publishing step on its own, for
+  plugins whose release workflow builds the zip itself. It checks that the zip
+  holds one plugin folder with a plugin header, names it `{repository}.zip`,
+  writes the .sha256 file, attests it and uploads both to the release.
+
+A plugin without its own build uses `.github/workflows/plugin-package.yml`:
+
+```yaml
+name: Release package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to package
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    uses: Open-WP-Club/.github/.github/workflows/plugin-release.yml@main
+    with:
+      tag: ${{ inputs.tag || github.event.release.tag_name }}
+```
+
+A plugin with its own build adds, after the step that creates the zip (with
+the same three permissions on the job):
+
+```yaml
+- uses: Open-WP-Club/.github/actions/publish-plugin-package@main
+  with:
+    zip: path/to/built.zip
+    tag: ${{ github.event.release.tag_name }}
+```
+
 ## Traffic tracking
 
 `track-repository-traffic.mjs` updates `stats.csv` and `traffic-state.json`.

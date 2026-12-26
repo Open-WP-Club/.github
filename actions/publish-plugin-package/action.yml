@@ -1,0 +1,87 @@
+name: Publish a plugin package for Plugin Hub
+description: >-
+  Attach a built plugin zip to a release as {repository}.zip with a
+  {repository}.zip.sha256 file and a signed build provenance attestation,
+  the files Plugin Hub downloads and verifies. The job needs the permissions
+  contents: write, id-token: write and attestations: write.
+
+inputs:
+  zip:
+    description: Path of the built plugin zip
+    required: true
+  tag:
+    description: Release tag to attach the package to
+    required: true
+  repo-name:
+    description: Repository name; the package is published as {repo-name}.zip
+    required: false
+    default: ${{ github.event.repository.name }}
+  token:
+    description: Token with Contents write access to the repository
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  sha256:
+    description: SHA-256 of the published package
+    value: ${{ steps.package.outputs.sha256 }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check and name the package
+      id: package
+      shell: bash
+      env:
+        ZIP: ${{ inputs.zip }}
+        REPO_NAME: ${{ inputs.repo-name }}
+      run: |
+        set -euo pipefail
+        if [ ! -s "$ZIP" ]; then
+          echo "::error::The plugin zip $ZIP does not exist"
+          exit 1
+        fi
+
+        # WordPress installs the zip's top folder as the plugin; Plugin Hub
+        # renames it to the repository name. There must be exactly one.
+        tops=$(unzip -Z1 "$ZIP" | grep -v '^__MACOSX/' | cut -d/ -f1 | sort -u)
+        if [ "$(printf '%s\n' "$tops" | wc -l)" -ne 1 ] || ! unzip -Z1 "$ZIP" | grep -q '/'; then
+          echo "::error::The zip must hold a single plugin folder, found: $(echo $tops)"
+          exit 1
+        fi
+
+        # The plugin header must be in a PHP file directly inside that folder.
+        found=""
+        for file in $(unzip -Z1 "$ZIP" | grep -E "^${tops}/[^/]+\.php$"); do
+          if unzip -p "$ZIP" "$file" | head -c 8192 | grep -qE '^[ \t/*#@]*Plugin Name:'; then
+            found="$file"
+            break
+          fi
+        done
+        if [ -z "$found" ]; then
+          echo "::error::No PHP file in $tops/ has a Plugin Name header"
+          exit 1
+        fi
+
+        target="$REPO_NAME.zip"
+        if [ "$(realpath "$ZIP")" != "$(realpath -m "$target")" ]; then
+          cp "$ZIP" "$target"
+        fi
+        sha256sum "$target" > "$target.sha256"
+        echo "file=$target" >> "$GITHUB_OUTPUT"
+        echo "sha256=$(cut -d' ' -f1 "$target.sha256")" >> "$GITHUB_OUTPUT"
+        echo "Packaged $found as $target ($(cut -d' ' -f1 "$target.sha256"))"
+
+    - name: Attest build provenance
+      uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      with:
+        subject-path: ${{ steps.package.outputs.file }}
+
+    - name: Upload to the release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        GH_REPO: ${{ github.repository }}
+        TAG: ${{ inputs.tag }}
+        FILE: ${{ steps.package.outputs.file }}
+      run: gh release upload "$TAG" "$FILE" "$FILE.sha256" --clobber

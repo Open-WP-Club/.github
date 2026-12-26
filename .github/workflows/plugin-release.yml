@@ -1,0 +1,169 @@
+name: Plugin release package
+
+# Reusable workflow: builds a plugin from a release tag and publishes
+# {repository}.zip, {repository}.zip.sha256 and a build provenance attestation
+# (actions/publish-plugin-package). Call it from a plugin repository:
+#
+#   on:
+#     release:
+#       types: [published]
+#     workflow_dispatch:
+#       inputs:
+#         tag: { description: Release tag, required: true }
+#   permissions:
+#     contents: write
+#     id-token: write
+#     attestations: write
+#   jobs:
+#     package:
+#       uses: Open-WP-Club/.github/.github/workflows/plugin-release.yml@main
+#       with:
+#         tag: ${{ inputs.tag || github.event.release.tag_name }}
+#
+# The package holds the files of the tag minus .distignore (or a default list
+# of development files when there is none), plus vendor/ when composer.json
+# has runtime dependencies and vendor/ is not committed.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to package
+        required: true
+        type: string
+      build-command:
+        description: Extra build command, such as "npm ci && npm run build"
+        required: false
+        type: string
+        default: ''
+      repackage:
+        description: >-
+          Publish the release's existing .zip asset under the standard name
+          instead of building it again (for releases built by another workflow).
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Reuse the published zip
+        if: inputs.repackage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/assets"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir "$RUNNER_TEMP/assets"
+          mapfile -t zips < <(find "$RUNNER_TEMP/assets" -maxdepth 1 -name '*.zip' ! -name "$REPO_NAME.zip" | sort)
+          if [ "${#zips[@]}" -ne 1 ]; then
+            echo "::error::Expected one .zip asset to repackage, found ${#zips[@]}"
+            exit 1
+          fi
+          mv "${zips[0]}" "$RUNNER_TEMP/package.zip"
+
+      - name: Install Composer runtime dependencies
+        if: ${{ !inputs.repackage && hashFiles('composer.json') != '' }}
+        run: |
+          set -euo pipefail
+          if [ -f vendor/autoload.php ]; then
+            echo "vendor/ is committed"
+          elif jq -e '(.require // {}) | keys | map(select(. != "php" and (startswith("ext-") | not))) | length > 0' composer.json >/dev/null; then
+            composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+          else
+            echo "No runtime Composer dependencies"
+          fi
+
+      - name: Set up Node.js
+        if: ${{ !inputs.repackage && inputs.build-command != '' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Build
+        if: ${{ !inputs.repackage && inputs.build-command != '' }}
+        env:
+          BUILD_COMMAND: ${{ inputs.build-command }}
+        run: bash -euo pipefail -c "$BUILD_COMMAND"
+
+      - name: Create the plugin zip
+        if: ${{ !inputs.repackage }}
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          if [ -f .distignore ]; then
+            grep -vE '^\s*(#|$)' .distignore > "$RUNNER_TEMP/exclude"
+          else
+            cat > "$RUNNER_TEMP/exclude" <<'EOF'
+          .git
+          .gitignore
+          .gitattributes
+          /.github
+          /.claude
+          .vscode
+          .idea
+          .DS_Store
+          Thumbs.db
+          /.editorconfig
+          /.distignore
+          .env*
+          /.wp-env*.json
+          node_modules
+          /tests
+          /bin
+          /docs
+          /tools
+          /phpunit*.xml*
+          /phpcs.xml*
+          /.phpcs.xml*
+          /phpstan*
+          /psalm.xml*
+          /infection.json*
+          /composer.json
+          /composer.lock
+          /package.json
+          /package-lock.json
+          /pnpm-lock.yaml
+          /yarn.lock
+          /webpack.config.js
+          /gulpfile.js
+          /playwright.config.*
+          /docker-compose.yml
+          /Dockerfile
+          /CLAUDE.md
+          /AGENTS.md
+          /CONTRIBUTING.md
+          /CODE_OF_CONDUCT.md
+          /SECURITY.md
+          *.log
+          /*.zip
+          EOF
+            sed -i 's/^ *//' "$RUNNER_TEMP/exclude"
+          fi
+          mkdir -p "$RUNNER_TEMP/build/$REPO_NAME"
+          rsync -a --exclude-from="$RUNNER_TEMP/exclude" ./ "$RUNNER_TEMP/build/$REPO_NAME/"
+          (cd "$RUNNER_TEMP/build" && zip -qr -X "$RUNNER_TEMP/package.zip" "$REPO_NAME")
+          unzip -Z1 "$RUNNER_TEMP/package.zip" | head -40
+
+      - name: Publish the package
+        uses: Open-WP-Club/.github/actions/publish-plugin-package@main
+        with:
+          zip: ${{ runner.temp }}/package.zip
+          tag: ${{ inputs.tag }}
