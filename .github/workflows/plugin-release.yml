@@ -22,7 +22,13 @@ name: Plugin release package
 #
 # The package holds the files of the tag minus .distignore (or a default list
 # of development files when there is none), plus vendor/ when composer.json
-# has runtime dependencies and vendor/ is not committed.
+# has runtime dependencies or the plugin loads vendor/autoload.php, and
+# vendor/ is not committed.
+#
+# A plugin released by pushing a tag creates the release in a job of its own
+# and calls this workflow after it (see scripts/README.md). The build command
+# gets the version in PLUGIN_VERSION (the tag without a leading v), to stamp it
+# into the plugin files.
 
 on:
   workflow_call:
@@ -36,6 +42,21 @@ on:
         required: false
         type: string
         default: ''
+      plugin-folder:
+        description: >-
+          Folder the plugin is installed in, the zip's top folder. Defaults to
+          the repository name; set it when sites already have the plugin in a
+          folder of another name, so a manual upload replaces it.
+        required: false
+        type: string
+        default: ''
+      check-version:
+        description: >-
+          Fail when the Version header of the plugin file, after the build
+          command, is not the tag without a leading v.
+        required: false
+        type: boolean
+        default: false
       repackage:
         description: >-
           Publish the release's existing zip ({repository}.zip, else its only
@@ -93,6 +114,9 @@ jobs:
             echo "vendor/ is committed"
           elif jq -e '(.require // {}) | keys | map(select(. != "php" and (startswith("ext-") | not))) | length > 0' composer.json >/dev/null; then
             composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+          elif grep -rqs --include='*.php' --exclude-dir=vendor --exclude-dir=tests --exclude-dir=node_modules 'vendor/autoload\.php' .; then
+            # No dependencies, but the plugin loads Composer's class autoloader.
+            composer install --no-dev --optimize-autoloader --no-interaction --no-progress
           else
             echo "No runtime Composer dependencies"
           fi
@@ -108,12 +132,35 @@ jobs:
         if: ${{ !inputs.repackage && inputs.build-command != '' }}
         env:
           BUILD_COMMAND: ${{ inputs.build-command }}
-        run: bash -euo pipefail -c "$BUILD_COMMAND"
+          TAG: ${{ inputs.tag }}
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          export PLUGIN_VERSION="${TAG#v}"
+          # pnpm and yarn come from corepack, at the packageManager version.
+          if [ -f package.json ] && jq -e '.packageManager // "" | test("^(pnpm|yarn)@")' package.json >/dev/null; then
+            corepack enable
+          fi
+          bash -euo pipefail -c "$BUILD_COMMAND"
+
+      - name: Check the version
+        if: ${{ !inputs.repackage && inputs.check-version }}
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          file=$(grep -lE '^[ \t/*#@]*Plugin Name:' ./*.php | head -n1)
+          version=$(sed -nE 's/^[ \t/*#@]*Version:[ \t]*([^ \t\r]+).*/\1/p' "$file" | head -n1)
+          if [ "$version" != "${TAG#v}" ]; then
+            echo "::error file=$file::Version $version in $file does not match the tag $TAG"
+            exit 1
+          fi
+          echo "$file is version $version"
 
       - name: Create the plugin zip
         if: ${{ !inputs.repackage }}
         env:
-          REPO_NAME: ${{ github.event.repository.name }}
+          FOLDER: ${{ inputs.plugin-folder || github.event.repository.name }}
         run: |
           set -euo pipefail
           if [ -f .distignore ]; then
@@ -133,6 +180,9 @@ jobs:
           /.distignore
           .env*
           /.wp-env*.json
+          /.githooks
+          /.phpunit*
+          /coverage
           node_modules
           /tests
           /bin
@@ -149,8 +199,12 @@ jobs:
           /package.json
           /package-lock.json
           /pnpm-lock.yaml
+          /pnpm-workspace.yaml
           /yarn.lock
           /webpack.config.js
+          /babel.config.js
+          /jest.config.js
+          /patchwork.json
           /gulpfile.js
           /playwright.config.*
           /docker-compose.yml
@@ -165,9 +219,9 @@ jobs:
           EOF
             sed -i 's/^ *//' "$RUNNER_TEMP/exclude"
           fi
-          mkdir -p "$RUNNER_TEMP/build/$REPO_NAME"
-          rsync -a --exclude-from="$RUNNER_TEMP/exclude" ./ "$RUNNER_TEMP/build/$REPO_NAME/"
-          (cd "$RUNNER_TEMP/build" && zip -qr -X "$RUNNER_TEMP/package.zip" "$REPO_NAME")
+          mkdir -p "$RUNNER_TEMP/build/$FOLDER"
+          rsync -a --exclude-from="$RUNNER_TEMP/exclude" ./ "$RUNNER_TEMP/build/$FOLDER/"
+          (cd "$RUNNER_TEMP/build" && zip -qr -X "$RUNNER_TEMP/package.zip" "$FOLDER")
           unzip -Z1 "$RUNNER_TEMP/package.zip" | head -40
 
       - name: Publish the package

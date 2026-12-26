@@ -99,9 +99,16 @@ publish those files:
 
 - `.github/workflows/plugin-release.yml`, a reusable workflow that builds the
   plugin from the release tag (files minus `.distignore`, or minus a default
-  list of development files; Composer runtime dependencies; an optional
+  list of development files; Composer runtime dependencies, or Composer's
+  autoloader when the plugin loads `vendor/autoload.php`; an optional
   `build-command`) and publishes it. With `repackage: true` it publishes the
-  release's existing .zip asset under the standard name instead.
+  release's existing .zip asset under the standard name instead. Inputs:
+  - `build-command`: runs before packaging, with Node 24 (pnpm and yarn from
+    corepack at the `packageManager` version) and `PLUGIN_VERSION`, the tag
+    without a leading `v`, for stamping the version into the plugin files.
+  - `plugin-folder`: the zip's top folder, when sites have the plugin in a
+    folder other than the repository name.
+  - `check-version`: fail when the plugin's `Version:` header is not the tag.
 - `actions/publish-plugin-package`, the publishing step on its own, for
   plugins whose release workflow builds the zip itself. It checks that the zip
   holds one plugin folder with a plugin header, names it `{repository}.zip`,
@@ -133,8 +140,58 @@ jobs:
       tag: ${{ inputs.tag || github.event.release.tag_name }}
 ```
 
-A plugin with its own build adds, after the step that creates the zip (with
-the same three permissions on the job):
+Checks that must pass before a release go in a job the `package` job
+`needs`, for example the repository's own test workflow, given an
+`on: workflow_call` trigger:
+
+```yaml
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  package:
+    needs: tests
+    uses: Open-WP-Club/.github/.github/workflows/plugin-release.yml@main
+```
+
+A plugin released by pushing a tag creates the release first:
+
+```yaml
+on:
+  push:
+    tags: ['[0-9]*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to package
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes
+  package:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result != 'failure' }}
+    uses: Open-WP-Club/.github/.github/workflows/plugin-release.yml@main
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+```
+
+A plugin whose build the workflow cannot do (its own build script, release
+notes from the commits) adds, after the step that creates the zip (with the
+same three permissions on the job):
 
 ```yaml
 - uses: Open-WP-Club/.github/actions/publish-plugin-package@main
