@@ -78,13 +78,17 @@ jobs:
       - name: Install Composer runtime dependencies
         uses: Open-WP-Club/.github/actions/install-plugin-dependencies@main
 
-      - name: Find the slug
+      - name: Find the slug and settings
         id: slug
         env:
           SLUG: ${{ inputs.slug }}
           REPO_NAME: ${{ github.event.repository.name }}
+          ADVISORY: ${{ inputs.advisory }}
         run: |
           set -euo pipefail
+          # continue-on-error cannot read inputs when the check step ends: it
+          # reads this step's output instead.
+          echo "advisory=$ADVISORY" >> "$GITHUB_OUTPUT"
           if [ -z "$SLUG" ]; then
             # The text domain is what the plugin's translation calls use.
             file=$(grep -lE '^[ \t/*#@]*Plugin Name:' ./*.php | head -n1 || true)
@@ -97,7 +101,7 @@ jobs:
 
       - name: Run WordPress Plugin Check
         uses: wordpress/plugin-check-action@v1
-        continue-on-error: ${{ inputs.advisory }}
+        continue-on-error: ${{ steps.slug.outputs.advisory == 'true' }}
         with:
           slug: ${{ steps.slug.outputs.slug }}
           strict: ${{ inputs.strict }}
