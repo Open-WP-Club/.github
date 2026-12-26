@@ -38,8 +38,9 @@ on:
         default: ''
       repackage:
         description: >-
-          Publish the release's existing .zip asset under the standard name
-          instead of building it again (for releases built by another workflow).
+          Publish the release's existing zip ({repository}.zip, else its only
+          .zip asset) with a checksum and attestation instead of building it
+          again, keeping the published bytes.
         required: false
         type: boolean
         default: false
@@ -70,12 +71,19 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/assets"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir "$RUNNER_TEMP/assets"
-          mapfile -t zips < <(find "$RUNNER_TEMP/assets" -maxdepth 1 -name '*.zip' ! -name "$REPO_NAME.zip" | sort)
-          if [ "${#zips[@]}" -ne 1 ]; then
-            echo "::error::Expected one .zip asset to repackage, found ${#zips[@]}"
-            exit 1
+          # Keep the exact bytes already published, so checksums sites have
+          # seen stay valid: {repository}.zip itself, else the only .zip.
+          if [ -f "$RUNNER_TEMP/assets/$REPO_NAME.zip" ]; then
+            source="$RUNNER_TEMP/assets/$REPO_NAME.zip"
+          else
+            mapfile -t zips < <(find "$RUNNER_TEMP/assets" -maxdepth 1 -name '*.zip' | sort)
+            if [ "${#zips[@]}" -ne 1 ]; then
+              echo "::error::Expected one .zip asset to repackage, found ${#zips[@]}"
+              exit 1
+            fi
+            source="${zips[0]}"
           fi
-          mv "${zips[0]}" "$RUNNER_TEMP/package.zip"
+          mv "$source" "$RUNNER_TEMP/package.zip"
 
       - name: Install Composer runtime dependencies
         if: ${{ !inputs.repackage && hashFiles('composer.json') != '' }}
