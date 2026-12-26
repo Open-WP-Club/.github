@@ -94,6 +94,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "c5ccda568711648395f5d7e90587453f2280d811eb6d4c388b7a64eaa351dc56",
       "requires": "3.1",
       "tested": "4.4.2"
     },
@@ -137,6 +138,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "9d047c90bfef19e3536f2cb4b4c3caccb40f95cda3e34d1ed616d714e3f8b095",
       "requires": "6.4",
       "requires_php": "7.4"
     },
@@ -247,6 +249,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "21a61ad1855e8a7cc6e43ce28f95a1387899fa688925bd9daded5d31ebd3c778",
       "requires": "5.0",
       "requires_php": "7.4"
     },
@@ -317,6 +320,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "754713f675811bf2a78c1cc51fc8caf6740ef966a2af13ee487cac93de653416",
       "requires": "6.4",
       "requires_php": "7.4"
     },
@@ -478,6 +482,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "95f82d19e6f045a05ae9a1e422d1cabbcc0c15f13ce79890b63bf43b6d641576",
       "requires": "5.0",
       "tested": "6.4",
       "requires_php": "7.4"
@@ -580,7 +585,8 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "3c47c2db069e455514176fe4ece1d04d8439c533e0cd45f01d13c19c0ea442d6"
     },
     {
       "repo_name": "Priority-Processing-WooCommerce",
@@ -686,6 +692,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "e53b99eea4f9177a3aea907512c08ff60523c71a08f9edf91ec64aad4600ace3",
       "requires": "6.0",
       "tested": "6.6.2",
       "requires_php": "7.4"
@@ -791,6 +798,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "a4c0450d7316aaa37f732c2d2ae96bcd17005aecdec8e6845e592f44c33c7fd1",
       "requires": "6.4",
       "requires_php": "8.1"
     },
@@ -876,6 +884,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "afcde6d84d40f587fa16b7d53c84d9204d2ac2273f45a464f61123d8d24b9d4d",
       "requires": "6.9",
       "requires_php": "8.3"
     },
@@ -916,6 +925,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "ab9927fe1577bdf3d2eed62b42a42ca38db490afe3b26a138f33186eec4dc96e",
       "requires": "6.4",
       "requires_php": "7.4"
     },
@@ -933,6 +943,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "5cf82c7bfbe379b492c10549c7df1d00aea4169441ced349ca4379eddebc9bfb",
       "requires": "6.0",
       "tested": "6.6.2",
       "requires_php": "7.4"
@@ -956,7 +967,8 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "0e038d57957635bed05e37a148b296b3be881777507cfafb9ec653e701f2eabf"
     },
     {
       "repo_name": "WP-Historical-Preservation-Mode",
@@ -977,6 +989,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "bf173e31b7462069160db8a48d086ea4b7ee2900ad5d12ce9336afc3130a0f7a",
       "requires": "6.0",
       "tested": "6.6.2",
       "requires_php": "7.4"
@@ -995,6 +1008,7 @@
       "stars": 1,
       "forks": 0,
       "featured": false,
+      "sha256": "394a85eca7d73280690791e0f7585ab274e1ba474b55f4311eff73b91fe90980",
       "requires": "6.0",
       "tested": "6.6.1",
       "requires_php": "7.4"
@@ -1018,6 +1032,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "f8bfe10dc569e5ca0caa3d288c346c6bf39d112ef4611820b0f2598f299b4da4",
       "requires": "6.0",
       "tested": "6.6.1",
       "requires_php": "7.4"
@@ -1041,6 +1056,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
+      "sha256": "6b4d83ce175de012a0e4578cf4b015f79c0ae43e2d55ab439376470dc3f32f90",
       "requires": "5.8",
       "requires_php": "7.4"
     },
@@ -1064,7 +1080,8 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "b5ac7da8a21b7795964e2a843810eb451f2251fb3dea2ad4c74700bfd23c9752"
     },
     {
       "repo_name": "wpfleet",
