@@ -418,8 +418,8 @@
       "type": "plugin",
       "description": "Automatically synchronize products, stock levels, and inventory from your main WooCommerce store to multiple remote WooCommerce stores. Built from the ground up as a standalone solution with enterprise-grade features.",
       "repo_url": "https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce",
-      "version": "6.2.0",
-      "release_url": "https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce/releases/tag/6.2.0",
+      "version": "6.3.1",
+      "release_url": "https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce/releases/tag/6.3.1",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -434,7 +434,7 @@
       "stars": 1,
       "forks": 1,
       "featured": true,
-      "sha256": "bb24748d08ec28292b1290f295fd69ee66f027300884e633a3034e52ce522721",
+      "sha256": "5e42311eafbc23c05d1c0d66923176e67f4665bed7dd9b591a32ccf3aee4ac88",
       "requires": "5.8",
       "tested": "7.1.4",
       "requires_php": "8.3"
@@ -838,7 +838,7 @@
       "language": "TypeScript",
       "topics": [],
       "stars": 1,
-      "forks": 0,
+      "forks": 1,
       "featured": true,
       "icon": "https://raw.githubusercontent.com/Open-WP-Club/StoreOS/main/assets/icon.png",
       "features": [
