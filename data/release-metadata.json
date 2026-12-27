@@ -75,9 +75,10 @@
     "requires_php": "7.4"
   },
   "google-scholar-wp": {
-    "tag": "1.7.0",
-    "requires": "5.0",
-    "requires_php": "7.0"
+    "tag": "1.8.0",
+    "requires": "5.3",
+    "tested": "7.1.4",
+    "requires_php": "8.2"
   },
   "inventory-alerts-woo": {
     "tag": "1.2.0",

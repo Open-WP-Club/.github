@@ -210,8 +210,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that allows you to display your Google Scholar profile information on your website using a simple shortcode.",
       "repo_url": "https://github.com/Open-WP-Club/google-scholar-wp",
-      "version": "1.7.0",
-      "release_url": "https://github.com/Open-WP-Club/google-scholar-wp/releases/tag/1.7.0",
+      "version": "1.8.0",
+      "release_url": "https://github.com/Open-WP-Club/google-scholar-wp/releases/tag/1.8.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -223,9 +223,10 @@
       "stars": 5,
       "forks": 1,
       "featured": true,
-      "sha256": "e524ebe17838da042ef8213fa25a7977f1b4112cfb6859ec3190a217e8e0b28c",
-      "requires": "5.0",
-      "requires_php": "7.0"
+      "sha256": "dc4f160741913af508f20d37082cc68576ffcee0b6b9fdd24467c19624c3d77d",
+      "requires": "5.3",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "Gravity-Forms-Shopify-Integration",
