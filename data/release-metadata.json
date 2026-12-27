@@ -5,8 +5,9 @@
     "requires_php": "7.4"
   },
   "Gravity-Forms-Shopify-Integration": {
-    "tag": "1.0.1",
+    "tag": "1.1.0",
     "requires": "5.0",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   },
   "Last-User-Orders-by-Roles": {
@@ -43,35 +44,47 @@
     "requires_php": "7.4"
   },
   "WP-File-Visibility-Manager": {
-    "tag": "1.0.0"
+    "tag": "1.1.0",
+    "tested": "7.1.4"
   },
   "WP-Historical-Preservation-Mode": {
-    "tag": "1.0.0",
+    "tag": "1.1.0",
     "requires": "6.0",
-    "tested": "6.6.2",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   },
   "WP-User-Blocking": {
-    "tag": "1.1.0"
+    "tag": "1.2.0",
+    "tested": "7.1.4"
   },
   "WooCommerce-Phone-Number-Validator": {
-    "tag": "1.1.1",
+    "tag": "1.2.0",
     "requires": "6.0",
-    "tested": "6.6.2",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   },
+  "admin-notice-remover": {
+    "tag": "1.1.0",
+    "tested": "7.1.4"
+  },
+  "agentready-wp": {
+    "tag": "1.0.1",
+    "tested": "7.1.4"
+  },
   "better-user-search": {
-    "tag": "1.0.0",
-    "requires": "3.1",
-    "tested": "4.4.2"
+    "tag": "2.1.0",
+    "requires": "6.4",
+    "tested": "7.1.4",
+    "requires_php": "7.4"
   },
   "better-viewer-fluent-forms": {
     "tag": "1.1.7",
     "requires_php": "7.4"
   },
   "eu-vat-wp": {
-    "tag": "1.0.0",
+    "tag": "1.1.0",
     "requires": "6.4",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   },
   "google-scholar-wp": {
@@ -103,9 +116,9 @@
     "requires_php": "7.4"
   },
   "logo-link-wp": {
-    "tag": "1.3.0",
+    "tag": "1.3.1",
     "requires": "6.0",
-    "tested": "6.9",
+    "tested": "7.1.4",
     "requires_php": "8.2"
   },
   "multi-store-sync-for-woocommerce": {
@@ -115,9 +128,9 @@
     "requires_php": "8.3"
   },
   "order-payment-limiter-woo": {
-    "tag": "1.0.0",
+    "tag": "1.0.1",
     "requires": "5.0",
-    "tested": "6.4",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   },
   "order-printing-woocommerce": {
@@ -191,14 +204,15 @@
     "requires_php": "7.4"
   },
   "wp-sanitize": {
-    "tag": "1.1.1",
+    "tag": "1.2.0",
     "requires": "6.0",
-    "tested": "6.6.1",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   },
   "wp-simple-order-history": {
-    "tag": "1.0.0",
+    "tag": "1.0.1",
     "requires": "5.8",
+    "tested": "7.1.4",
     "requires_php": "7.4"
   }
 }

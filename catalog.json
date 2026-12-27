@@ -23,8 +23,8 @@
       "type": "plugin",
       "description": "Admin Notice Remover allows you to permanently remove specific admin notices that you don't want to see in your WordPress dashboard. ",
       "repo_url": "https://github.com/Open-WP-Club/admin-notice-remover",
-      "version": "N/A",
-      "release_url": "",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/admin-notice-remover/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -36,7 +36,9 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "caccf9eccc7bd52c5a2bc1a889828a351414f5c279c61dd3d390994c5d97bfb8",
+      "tested": "7.1.4"
     },
     {
       "repo_name": "adminova",
@@ -59,14 +61,16 @@
       "type": "plugin",
       "description": "No description available",
       "repo_url": "https://github.com/Open-WP-Club/agentready-wp",
-      "version": "N/A",
-      "release_url": "",
+      "version": "1.0.1",
+      "release_url": "https://github.com/Open-WP-Club/agentready-wp/releases/tag/1.0.1",
       "platforms": [],
       "language": "PHP",
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "4d4155159a4d6d51f5007b3872decc0b4596a6742c672e6d34bd4a5a6a0c0636",
+      "tested": "7.1.4"
     },
     {
       "repo_name": "better-user-search",
@@ -74,8 +78,8 @@
       "type": "plugin",
       "description": "Improves the search for users in the admin significantly: Search for first name, last, email and much more of users instead of only nicename.",
       "repo_url": "https://github.com/Open-WP-Club/better-user-search",
-      "version": "1.0.0",
-      "release_url": "https://github.com/Open-WP-Club/better-user-search/releases/tag/1.0.0",
+      "version": "2.1.0",
+      "release_url": "https://github.com/Open-WP-Club/better-user-search/releases/tag/2.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -94,9 +98,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "c5ccda568711648395f5d7e90587453f2280d811eb6d4c388b7a64eaa351dc56",
-      "requires": "3.1",
-      "tested": "4.4.2"
+      "sha256": "2e03ed010e277e3709e7b97aabb603db033b8bc12c05a768d32a47198700e29d",
+      "requires": "6.4",
+      "tested": "7.1.4",
+      "requires_php": "7.4"
     },
     {
       "repo_name": "better-viewer-fluent-forms",
@@ -163,16 +168,17 @@
       "type": "plugin",
       "description": "WordPress EU VAT is a plugin that helps online store owners comply with EU VAT regulations. It collects and validates VAT numbers at checkout, removes VAT charges for eligible EU businesses, and handles EU tax requirements for digital goods.",
       "repo_url": "https://github.com/Open-WP-Club/eu-vat-wp",
-      "version": "1.0.0",
-      "release_url": "https://github.com/Open-WP-Club/eu-vat-wp/releases/tag/1.0.0",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/eu-vat-wp/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [],
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "6c2f85b38751dcd4670ceb9374f3c411e9a15a550b92f1fc555b640251392b8d",
+      "sha256": "1950ef60ff9fcfd6b617ada0d7df2d0f1899326128d90cb898a23fb0ed8a231c",
       "requires": "6.4",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -234,8 +240,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that automatically sends Gravity Forms submissions to your Shopify customer database with marketing subscription opt-in.",
       "repo_url": "https://github.com/Open-WP-Club/Gravity-Forms-Shopify-Integration",
-      "version": "1.0.1",
-      "release_url": "https://github.com/Open-WP-Club/Gravity-Forms-Shopify-Integration/releases/tag/1.0.1",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/Gravity-Forms-Shopify-Integration/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -250,8 +256,9 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "21a61ad1855e8a7cc6e43ce28f95a1387899fa688925bd9daded5d31ebd3c778",
+      "sha256": "730898337068aa7280b73bb6771d4ae8932f21fe49f6e5d231bcdfa8955e0231",
       "requires": "5.0",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -379,8 +386,8 @@
       "type": "plugin",
       "description": "WordPress plugin that enhances your site logo's functionality by adding customizable click behaviors. Left-click directs to your homepage, while right-click leads to your specified assets page.",
       "repo_url": "https://github.com/Open-WP-Club/logo-link-wp",
-      "version": "1.3.0",
-      "release_url": "https://github.com/Open-WP-Club/logo-link-wp/releases/tag/1.3.0",
+      "version": "1.3.1",
+      "release_url": "https://github.com/Open-WP-Club/logo-link-wp/releases/tag/1.3.1",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -392,9 +399,9 @@
       "stars": 1,
       "forks": 0,
       "featured": false,
-      "sha256": "6a95e34b24c26f8232ccd1de12089eb2a49a245f7a9dd4be48f500ac4149c8a6",
+      "sha256": "98375b1d6e3cd57ba55707f39c1655cd05aff3d86c5023e392238151117cb42c",
       "requires": "6.0",
-      "tested": "6.9",
+      "tested": "7.1.4",
       "requires_php": "8.2"
     },
     {
@@ -475,17 +482,17 @@
       "type": "plugin",
       "description": "Automatically cancels WooCommerce orders after failed payment attempts.",
       "repo_url": "https://github.com/Open-WP-Club/order-payment-limiter-woo",
-      "version": "1.0.0",
-      "release_url": "https://github.com/Open-WP-Club/order-payment-limiter-woo/releases/tag/1.0.0",
+      "version": "1.0.1",
+      "release_url": "https://github.com/Open-WP-Club/order-payment-limiter-woo/releases/tag/1.0.1",
       "platforms": [],
       "language": "PHP",
       "topics": [],
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "95f82d19e6f045a05ae9a1e422d1cabbcc0c15f13ce79890b63bf43b6d641576",
+      "sha256": "701c87c683ddcb6d52344179ddacab81408bcadf5b3097b08cc61e2dca7a6e0b",
       "requires": "5.0",
-      "tested": "6.4",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -936,17 +943,17 @@
       "type": "plugin",
       "description": "WooCommerce Phone Number Validator is a WordPress plugin that enhances the WooCommerce checkout process by validating phone numbers based on country-specific patterns. It allows store owners to ensure that customers enter valid phone numbers for their respective countries.",
       "repo_url": "https://github.com/Open-WP-Club/WooCommerce-Phone-Number-Validator",
-      "version": "1.1.1",
-      "release_url": "https://github.com/Open-WP-Club/WooCommerce-Phone-Number-Validator/releases/tag/1.1.1",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/WooCommerce-Phone-Number-Validator/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [],
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "5cf82c7bfbe379b492c10549c7df1d00aea4169441ced349ca4379eddebc9bfb",
+      "sha256": "4b0937a80b4d3c9631a152b2114ccd40b31ef51a0683b86d43ab57769996421d",
       "requires": "6.0",
-      "tested": "6.6.2",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -955,8 +962,8 @@
       "type": "plugin",
       "description": "WordPress plugin that provides granular control over file access and visibility on your WordPress site. It allows administrators to protect specific file types and manage access through an intuitive admin interface.",
       "repo_url": "https://github.com/Open-WP-Club/WP-File-Visibility-Manager",
-      "version": "1.0.0",
-      "release_url": "https://github.com/Open-WP-Club/WP-File-Visibility-Manager/releases/tag/1.0.0",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/WP-File-Visibility-Manager/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -969,7 +976,8 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "0e038d57957635bed05e37a148b296b3be881777507cfafb9ec653e701f2eabf"
+      "sha256": "cc1d959b411116fff55ca189ff985f0dae683bca7766beb6f95e65405fd6b446",
+      "tested": "7.1.4"
     },
     {
       "repo_name": "WP-Historical-Preservation-Mode",
@@ -977,8 +985,8 @@
       "type": "plugin",
       "description": "A lightweight WordPress plugin that helps preserve websites by disabling content modification capabilities while maintaining full read access to all areas of the WordPress admin.",
       "repo_url": "https://github.com/Open-WP-Club/WP-Historical-Preservation-Mode",
-      "version": "1.0.0",
-      "release_url": "https://github.com/Open-WP-Club/WP-Historical-Preservation-Mode/releases/tag/1.0.0",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/WP-Historical-Preservation-Mode/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -990,9 +998,9 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "bf173e31b7462069160db8a48d086ea4b7ee2900ad5d12ce9336afc3130a0f7a",
+      "sha256": "48162ae3867ffdb4f39ae47276b7aff54e296452293a1265661402d702d6595a",
       "requires": "6.0",
-      "tested": "6.6.2",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -1020,8 +1028,8 @@
       "type": "plugin",
       "description": "WordPress developers and site administrators who need to work with real data without compromising sensitive information",
       "repo_url": "https://github.com/Open-WP-Club/wp-sanitize",
-      "version": "1.1.1",
-      "release_url": "https://github.com/Open-WP-Club/wp-sanitize/releases/tag/1.1.1",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/wp-sanitize/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1033,9 +1041,9 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "f8bfe10dc569e5ca0caa3d288c346c6bf39d112ef4611820b0f2598f299b4da4",
+      "sha256": "5fbf0c460c92e6f4b71ba778388a49ffc7d08ea4799506dd4a24e51bacf29215",
       "requires": "6.0",
-      "tested": "6.6.1",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -1044,8 +1052,8 @@
       "type": "plugin",
       "description": "A lightweight WordPress plugin that adds a purchase history tab to WooCommerce My Account page, allowing customers to view their order history and manage product reviews.",
       "repo_url": "https://github.com/Open-WP-Club/wp-simple-order-history",
-      "version": "1.0.0",
-      "release_url": "https://github.com/Open-WP-Club/wp-simple-order-history/releases/tag/1.0.0",
+      "version": "1.0.1",
+      "release_url": "https://github.com/Open-WP-Club/wp-simple-order-history/releases/tag/1.0.1",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1057,8 +1065,9 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "6b4d83ce175de012a0e4578cf4b015f79c0ae43e2d55ab439376470dc3f32f90",
+      "sha256": "5d0ea7d0a408e2f14abd02ff69c730fcca21cbd79fe3bcb8255780102a31588d",
       "requires": "5.8",
+      "tested": "7.1.4",
       "requires_php": "7.4"
     },
     {
@@ -1067,8 +1076,8 @@
       "type": "plugin",
       "description": "WordPress plugin that allows administrators to restrict access to their website for specific users based on email addresses or IP addresses. It provides a customizable block message and offers features such as email export/import functionality and debug mode.",
       "repo_url": "https://github.com/Open-WP-Club/WP-User-Blocking",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/WP-User-Blocking/releases/tag/1.1.0",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/WP-User-Blocking/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1082,7 +1091,8 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "b5ac7da8a21b7795964e2a843810eb451f2251fb3dea2ad4c74700bfd23c9752"
+      "sha256": "15852ec84205f7cad561f515b54a17022d2b81963ceae7fe66acd687536b081c",
+      "tested": "7.1.4"
     },
     {
       "repo_name": "wpfleet",
