@@ -28,6 +28,8 @@ Open an issue using the **Feature Request** template. Describe the problem you'r
 
 ### Coding standards
 
+The full checklist for a plugin (header, layout, translations, repository files and workflows) is in [STANDARDS.md](STANDARDS.md).
+
 We follow the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/):
 
 - **PHP**: Follow [WordPress PHP Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/)
