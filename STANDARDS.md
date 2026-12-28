@@ -34,7 +34,7 @@ Plugin Name (English), Plugin URI `https://github.com/Open-WP-Club/<repo>`, Desc
 - `.github/ISSUE_TEMPLATE/bug_report.md` and `feature_request.md`.
 - `.github/workflows/plugin-check.yml` calls `Open-WP-Club/.github/.github/workflows/plugin-check.yml@main`. Add `advisory: true` only while there are known findings left to fix.
 - `.github/workflows/plugin-package.yml` runs on release published plus `workflow_dispatch` (tag, repackage). Its `tests` job uses `./.github/workflows/tests.yml`, and `package` needs `tests` and uses `Open-WP-Club/.github/.github/workflows/plugin-release.yml@main`.
-- `.github/workflows/tests.yml` runs on push and pull requests to main, and on `workflow_call`. Its jobs: PHPUnit on PHP 8.6, `php -l` of every shipped PHP file on PHP 8.2, and Node 24 (`node --check` plus `node --test`) when there is JS logic.
+- `.github/workflows/tests.yml` runs on push and pull requests to main, and on `workflow_call`. Its jobs: PHPUnit on PHP 8.6, `php -l` of every shipped PHP file on PHP 8.2, and Node 24 (`node --check` plus `node --test tests/js/*.test.cjs`) when there is JS logic.
 - `.gitignore`: `.DS_Store`, `vendor/`, `coverage/`, `.phpunit.cache/`, `.phpunit.result.cache`, `composer.lock`, `node_modules/`.
 - `composer.json`: `"license": "GPL-2.0-or-later"`, `"require": {"php": ">=8.2"}`, PHPUnit `^13.5` (add Brain Monkey or Mockery when needed), `"scripts": {"test": "phpunit"}`. No runtime dependencies unless they are really needed.
 - Tests go in `tests/Unit/*Test.php` (strict `phpunit.xml.dist` with failOnWarning, failOnDeprecation and failOnRisky) and `tests/js/*.test.cjs` or `.mjs`.
@@ -43,7 +43,7 @@ Plugin Name (English), Plugin URI `https://github.com/Open-WP-Club/<repo>`, Desc
 - Bump `Version` and the version constant together (semver). Commit messages: short and user-facing, with the version in parentheses, e.g. `Show the block page, give roles back on unblock (1.2.0)`.
 
 ## Verify before reporting done
-1. `composer test` and `node --test tests/js/` pass.
+1. `composer test` and `node --test tests/js/*.test.cjs` (Node 24 does not take a directory) pass.
 2. `php -l` passes on every shipped file.
 3. Run the plugin in WordPress Playground: `npx -y @wp-playground/cli@latest server --port=9400 --login --mount=<repo>:/wordpress/wp-content/plugins/<slug> --blueprint=<bp.json>`. Check the front end and the settings page in the browser, save the settings once, and check the log for PHP notices.
 4. Compare the front end with how it looked before: it must look the same.
