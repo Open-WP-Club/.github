@@ -17,7 +17,7 @@ We build practical software for store owners, developers, and operations teams. 
 
 ## WordPress & WooCommerce Plugins
 
-We currently maintain **<!-- AUTO:PLUGIN_COUNT:START -->45<!-- AUTO:PLUGIN_COUNT:END --> open-source plugins**. Here are a few community favourites.
+We currently maintain **<!-- AUTO:PLUGIN_COUNT:START -->46<!-- AUTO:PLUGIN_COUNT:END --> open-source plugins**. Here are a few community favourites.
 
 <!-- AUTO:PLUGINS:START -->
 | Plugin | What it does |
@@ -25,8 +25,8 @@ We currently maintain **<!-- AUTO:PLUGIN_COUNT:START -->45<!-- AUTO:PLUGIN_COUNT
 | [Google Scholar WP](https://github.com/Open-WP-Club/google-scholar-wp) | A WordPress plugin that allows you to display your Google Scholar profile information on your website using a simple shortcode. |
 | [LLMs Txt For WP](https://github.com/Open-WP-Club/llms-txt-for-wp) | Generate llms.txt and Markdown versions of your WordPress content for AI/LLM consumption. |
 | [Local Pickup WooCommerce](https://github.com/Open-WP-Club/local-pickup-woocommerce) | A WooCommerce extension for zone-aware store pickup locations with individual prices. It is built specifically for the modern Cart and Checkout Blocks. |
-| [Multi Store Sync For WooCommerce](https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce) | Automatically synchronize products, stock levels, and inventory from your main WooCommerce store to multiple remote WooCommerce stores. Built from the ground up as a standalone solution with enterprise-grade features. |
-| [Rank Math Automation WP](https://github.com/Open-WP-Club/rank-math-automation-wp) | Optimize WooCommerce products for SEO using RankMath |
+| [Multi Store Sync For WooCommerce](https://github.com/Open-WP-Club/multi-store-sync-for-woocommerce) | One-way sync of products, stock and inventory from a main WooCommerce store to any number of remote WooCommerce stores over the REST API. Install it on the main store only. |
+| [Rank Math Automation WP](https://github.com/Open-WP-Club/rank-math-automation-wp) | Fills empty Rank Math SEO fields from WooCommerce products, categories and tags and from WordPress pages and media, with bulk sync and cleanup of what it wrote. |
 | [Static Export WP](https://github.com/Open-WP-Club/static-export-wp) | Export your WordPress site as static HTML files. Crawls every page like a browser and saves a complete static copy with all referenced assets. |
 <!-- AUTO:PLUGINS:END -->
 
@@ -37,7 +37,7 @@ Use [Plugin Hub](https://github.com/Open-WP-Club/plugin-hub) to install and upda
 <!-- AUTO:PROJECTS:START -->
 | Project | Type | What it does |
 |---|---|---|
-| [Mu Plugin](https://github.com/Open-WP-Club/mu-plugin) | Tool | Must use plugins list for Wordpress |
+| [Mu Plugin](https://github.com/Open-WP-Club/mu-plugin) | Tool | A collection of single-file must-use (MU) plugins for WordPress and WooCommerce: copy only the ones you need, or load the whole set with its autoloader. |
 | [Security Checker](https://github.com/Open-WP-Club/security-checker) | Tool | The WordPress Security Checker is a tool designed to assess the security posture of WordPress websites. It performs a series of checks to identify potential vulnerabilities and security misconfigurations in WordPress installations. |
 | [WPFleet](https://github.com/Open-WP-Club/wpfleet) | Infrastructure | WPFleet is a production-ready, scalable solution for hosting multiple WordPress sites on a single server using Docker, FrankenPHP, MariaDB, and Redis. |
 <!-- AUTO:PROJECTS:END -->
