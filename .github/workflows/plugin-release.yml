@@ -210,6 +210,7 @@ jobs:
           /tools
           /phpunit*.xml*
           /phpcs.xml*
+          /phpcs.baseline.xml
           /.phpcs.xml*
           /phpstan*
           /psalm.xml*

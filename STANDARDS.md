@@ -39,11 +39,19 @@ Plugin Name (English), Plugin URI `https://github.com/Open-WP-Club/<repo>`, Desc
 - `composer.json`: `"license": "GPL-2.0-or-later"`, `"require": {"php": ">=8.2"}`, PHPUnit `^13.5` (add Brain Monkey or Mockery when needed), `"scripts": {"test": "phpunit"}`. No runtime dependencies unless they are really needed.
 - Tests go in `tests/Unit/*Test.php` (strict `phpunit.xml.dist` with failOnWarning, failOnDeprecation and failOnRisky) and `tests/js/*.test.cjs` or `.mjs`.
 
+## Quality checks (openwpclub/dev-tools)
+- `composer.json` requires [`openwpclub/dev-tools`](https://github.com/Open-WP-Club/dev-tools) in `require-dev` (from the `vcs` repository `https://github.com/Open-WP-Club/dev-tools` with `"no-api": true`), allows the `dealerdirect/phpcodesniffer-composer-installer` and `digitalrevolution/php-codesniffer-baseline` plugins, and runs `owc-hooks install` in `post-install-cmd` and `post-update-cmd`. `"check": "owc-check"` runs everything.
+- `composer install` installs the git hooks: **pre-commit** runs `owc-check --staged` (secrets, lint, header, ABSPATH guards, PHPCS on the staged files), **pre-push** runs every check (plus PHPStan, PHPUnit, JS tests, `composer audit`/`npm audit`). Install `gitleaks` (`brew install gitleaks`) for the full secret scan.
+- `phpcs.xml.dist` uses the `OpenWPClub` standard (WordPress-Extra, every security sniff an error) with the plugin's text domain and prefixes. `phpstan.neon.dist` includes `vendor/openwpclub/dev-tools/phpstan/openwpclub.neon` (level 5, PHP 8.2). `vendor/bin/owc-check --init` writes both.
+- Existing findings live in `phpcs.baseline.xml` and `phpstan-baseline.neon` (`owc-check --baseline`): new code must be clean. Fix baseline entries over time, security ones first, and regenerate the baseline to shrink it. Never add to a baseline to get a new finding through.
+- `vendor/bin/owc-check --fix` lets PHPCBF fix formatting (it never turns `==` into `===`).
+- `tests.yml` has a `quality` job: `uses: Open-WP-Club/.github/.github/workflows/quality.yml@main`, so the release package runs it too.
+
 ## Release
 - Bump `Version` and the version constant together (semver). Commit messages: short and user-facing, with the version in parentheses, e.g. `Show the block page, give roles back on unblock (1.2.0)`.
 
 ## Verify before reporting done
-1. `composer test` and `node --test tests/js/*.test.cjs` (Node 24 does not take a directory) pass.
-2. `php -l` passes on every shipped file.
+1. `vendor/bin/owc-check` passes (it runs PHPUnit, the JS tests and `php -l` too).
+2. `php -l` passes on every shipped file on PHP 8.2 (the `tests.yml` lint job).
 3. Run the plugin in WordPress Playground: `npx -y @wp-playground/cli@latest server --port=9400 --login --mount=<repo>:/wordpress/wp-content/plugins/<slug> --blueprint=<bp.json>`. Check the front end and the settings page in the browser, save the settings once, and check the log for PHP notices.
 4. Compare the front end with how it looked before: it must look the same.
