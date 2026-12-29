@@ -27,8 +27,8 @@
       "type": "plugin",
       "description": "Admin Notice Remover allows you to permanently remove specific admin notices that you don't want to see in your WordPress dashboard. ",
       "repo_url": "https://github.com/Open-WP-Club/admin-notice-remover",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/admin-notice-remover/releases/tag/1.1.0",
+      "version": "1.1.1",
+      "release_url": "https://github.com/Open-WP-Club/admin-notice-remover/releases/tag/1.1.1",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -41,8 +41,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "caccf9eccc7bd52c5a2bc1a889828a351414f5c279c61dd3d390994c5d97bfb8",
-      "tested": "7.1.4"
+      "sha256": "c28b9d943f15927a8028893e71a68d1fe9eda5580e1d7fa18562816cb1e6cf5e",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "adminova",
@@ -50,8 +52,8 @@
       "type": "plugin",
       "description": "Modern admin skin and one-screen store overview for WordPress and WooCommerce: dark mode, sales dashboard, Ctrl/Cmd+K palette, new-order alerts and order tools. No core or database changes.",
       "repo_url": "https://github.com/Open-WP-Club/adminova",
-      "version": "N/A",
-      "release_url": "",
+      "version": "0.2.0",
+      "release_url": "https://github.com/Open-WP-Club/adminova/releases/tag/0.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -64,7 +66,11 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "fe35f8b4af7167c161f1f0f0480ad71d839204026a1e5aa8555dbe95d5f245d4",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "agentready-wp",
@@ -72,8 +78,8 @@
       "type": "plugin",
       "description": "Scan your WordPress site for AI agent readiness and publish llms.txt, an MCP Server Card, Agent Skills and the other discovery files AI agents and crawlers look for.",
       "repo_url": "https://github.com/Open-WP-Club/agentready-wp",
-      "version": "1.0.1",
-      "release_url": "https://github.com/Open-WP-Club/agentready-wp/releases/tag/1.0.1",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/agentready-wp/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -87,8 +93,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "4d4155159a4d6d51f5007b3872decc0b4596a6742c672e6d34bd4a5a6a0c0636",
-      "tested": "7.1.4"
+      "sha256": "4dfc20df1f75aaa657d1e90e07029b7d0795e0aacfb10e8040f848d35e8d7e80",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "better-user-search",
@@ -96,8 +104,8 @@
       "type": "plugin",
       "description": "Search WordPress users by first name, last name, email or any user meta field instead of only the username, with OR searches.",
       "repo_url": "https://github.com/Open-WP-Club/better-user-search",
-      "version": "2.1.0",
-      "release_url": "https://github.com/Open-WP-Club/better-user-search/releases/tag/2.1.0",
+      "version": "2.2.0",
+      "release_url": "https://github.com/Open-WP-Club/better-user-search/releases/tag/2.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -116,10 +124,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "2e03ed010e277e3709e7b97aabb603db033b8bc12c05a768d32a47198700e29d",
-      "requires": "6.4",
+      "sha256": "f30520296bfb8f7daa53194cec353138c1589dbd439c66f548de87b1ae493c4e",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "better-viewer-fluent-forms",
@@ -127,8 +135,8 @@
       "type": "plugin",
       "description": "A small, client-friendly WordPress admin interface for Fluent Forms submissions.",
       "repo_url": "https://github.com/Open-WP-Club/better-viewer-fluent-forms",
-      "version": "1.1.8",
-      "release_url": "https://github.com/Open-WP-Club/better-viewer-fluent-forms/releases/tag/1.1.8",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/better-viewer-fluent-forms/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -141,9 +149,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "2efed1231111477cbcef92a8a57382589e22482ecbe706ddb2597b4201c65a34",
+      "sha256": "b17b6720ba9fd4e96142e79f57a41f6bee37ed134c96dea49e91782b27d56e37",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "Bulk-Order-Editor",
@@ -151,8 +160,8 @@
       "type": "plugin",
       "description": "Bulk Order Editor for WooCommerce allows store managers to quickly modify multiple orders at once, directly from the WordPress admin panel.",
       "repo_url": "https://github.com/Open-WP-Club/Bulk-Order-Editor",
-      "version": "0.0.7",
-      "release_url": "https://github.com/Open-WP-Club/Bulk-Order-Editor/releases/tag/0.0.7",
+      "version": "0.0.8",
+      "release_url": "https://github.com/Open-WP-Club/Bulk-Order-Editor/releases/tag/0.0.8",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -168,10 +177,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "4ceb175ffd0d701db73a0acd213cf96d5eac21a6e41c46ae68839b6b44eac667",
-      "requires": "6.4",
+      "sha256": "e208dca664c8893d3582811ba7e8960b7a57ea3783bd631ac2f4fb724717d859",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "disable-gutenberg-for-wp",
@@ -179,8 +188,8 @@
       "type": "plugin",
       "description": "Enable or disable Gutenberg editor for specific post types in WordPress. Perfect for sites where you want to use Classic Editor for selected content while keeping Gutenberg for others.",
       "repo_url": "https://github.com/Open-WP-Club/disable-gutenberg-for-wp",
-      "version": "N/A",
-      "release_url": "",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/disable-gutenberg-for-wp/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -192,7 +201,11 @@
       ],
       "stars": 0,
       "forks": 0,
-      "featured": false
+      "featured": false,
+      "sha256": "95be5f7671b2e3ef05edfffe30b4a441f2214ea289fa6aa1e4a39da5c6a609ab",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "eu-vat-wp",
@@ -200,8 +213,8 @@
       "type": "plugin",
       "description": "WordPress EU VAT is a plugin that helps online store owners comply with EU VAT regulations. It collects and validates VAT numbers at checkout, removes VAT charges for eligible EU businesses, and handles EU tax requirements for digital goods.",
       "repo_url": "https://github.com/Open-WP-Club/eu-vat-wp",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/eu-vat-wp/releases/tag/1.1.0",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/eu-vat-wp/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -215,10 +228,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "1950ef60ff9fcfd6b617ada0d7df2d0f1899326128d90cb898a23fb0ed8a231c",
-      "requires": "6.4",
+      "sha256": "10bc22a930e7ae2f0978d8074b93d59b6dfce7953291e939333007077abe991e",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "FulFill-for-WooCommerce",
@@ -262,8 +275,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that allows you to display your Google Scholar profile information on your website using a simple shortcode.",
       "repo_url": "https://github.com/Open-WP-Club/google-scholar-wp",
-      "version": "1.8.1",
-      "release_url": "https://github.com/Open-WP-Club/google-scholar-wp/releases/tag/1.8.1",
+      "version": "1.9.0",
+      "release_url": "https://github.com/Open-WP-Club/google-scholar-wp/releases/tag/1.9.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -278,8 +291,8 @@
       "stars": 5,
       "forks": 1,
       "featured": true,
-      "sha256": "e628c55bd0546650036b88ce4bd59abc58dfb8f40cb9e60896c95928f4749e1c",
-      "requires": "5.3",
+      "sha256": "006260887d079f1aac8b95d95e1bbb30c15c7b7861e57d6e7fa995794c51f1b8",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -289,8 +302,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that automatically sends Gravity Forms submissions to your Shopify customer database with marketing subscription opt-in.",
       "repo_url": "https://github.com/Open-WP-Club/Gravity-Forms-Shopify-Integration",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/Gravity-Forms-Shopify-Integration/releases/tag/1.1.0",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/Gravity-Forms-Shopify-Integration/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -305,10 +318,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "730898337068aa7280b73bb6771d4ae8932f21fe49f6e5d231bcdfa8955e0231",
-      "requires": "5.0",
+      "sha256": "5c493ac3c1e3591c2afcf6b1c9a9a6c93c7ea6b6f2a1bd325576d9c520e1220c",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "inventory-alerts-woo",
@@ -316,8 +329,8 @@
       "type": "plugin",
       "description": "WooCommerce plugin that displays low stock and out of stock alerts directly on the order edit page.",
       "repo_url": "https://github.com/Open-WP-Club/inventory-alerts-woo",
-      "version": "1.2.1",
-      "release_url": "https://github.com/Open-WP-Club/inventory-alerts-woo/releases/tag/1.2.1",
+      "version": "1.3.0",
+      "release_url": "https://github.com/Open-WP-Club/inventory-alerts-woo/releases/tag/1.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -330,10 +343,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "b824c5606b473810ae9c6030cd399b7eea41b3b006be090671e2d8d614bee869",
-      "requires": "5.8",
+      "sha256": "8bfecf6a603a766c56e5afa55bdd1a44af47c7c6a284d395a545cc97ba925857",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "8.1"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "inventory-insights-woocommerce",
@@ -341,8 +354,8 @@
       "type": "plugin",
       "description": "Monitor WooCommerce product stock levels by tags and attributes to help with wholesale ordering decisions.",
       "repo_url": "https://github.com/Open-WP-Club/inventory-insights-woocommerce",
-      "version": "1.4.1",
-      "release_url": "https://github.com/Open-WP-Club/inventory-insights-woocommerce/releases/tag/1.4.1",
+      "version": "1.4.2",
+      "release_url": "https://github.com/Open-WP-Club/inventory-insights-woocommerce/releases/tag/1.4.2",
       "platforms": [],
       "language": "JavaScript",
       "topics": [
@@ -356,10 +369,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "1e7e1ecb7fd7bb7138225c22352806323d81cab6aaa1b1ffc9e60c6728ebc62b",
-      "requires": "5.0",
+      "sha256": "c2cc39b01376fa02401165abdab92038cdb404cc8cf2d05e2ea3058f1682d2de",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "Last-User-Orders-by-Roles",
@@ -367,8 +380,8 @@
       "type": "plugin",
       "description": "Shows each user's last WooCommerce order date in the admin and changes user roles automatically after a set period without orders.",
       "repo_url": "https://github.com/Open-WP-Club/Last-User-Orders-by-Roles",
-      "version": "0.1.0",
-      "release_url": "https://github.com/Open-WP-Club/Last-User-Orders-by-Roles/releases/tag/0.1.0",
+      "version": "0.2.0",
+      "release_url": "https://github.com/Open-WP-Club/Last-User-Orders-by-Roles/releases/tag/0.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -381,10 +394,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "4c878210ca9deff44df5aac6677a658f4d9b290c8959accc8f0eef4ffa242148",
-      "requires": "6.4",
+      "sha256": "438f077048d897bc6b410ee4ff06b0537f6565035dda451a81a8d0477301c9e8",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "llms-txt-for-wp",
@@ -392,8 +405,8 @@
       "type": "plugin",
       "description": "Generate llms.txt and Markdown versions of your WordPress content for AI/LLM consumption.",
       "repo_url": "https://github.com/Open-WP-Club/llms-txt-for-wp",
-      "version": "1.3.1",
-      "release_url": "https://github.com/Open-WP-Club/llms-txt-for-wp/releases/tag/1.3.1",
+      "version": "1.4.0",
+      "release_url": "https://github.com/Open-WP-Club/llms-txt-for-wp/releases/tag/1.4.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -406,8 +419,8 @@
       "stars": 1,
       "forks": 0,
       "featured": true,
-      "sha256": "eda367ac1d52a7637467b0b35a2a2f63b2a1435f34087dccdbdd0a135f3c975f",
-      "requires": "6.4",
+      "sha256": "bda62e84e6be7b5942d63f180c5163ccef2368520355905329a2ea1b96e14bdf",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -417,8 +430,8 @@
       "type": "plugin",
       "description": "A WooCommerce extension for zone-aware store pickup locations with individual prices. It is built specifically for the modern Cart and Checkout Blocks.",
       "repo_url": "https://github.com/Open-WP-Club/local-pickup-woocommerce",
-      "version": "1.2.0",
-      "release_url": "https://github.com/Open-WP-Club/local-pickup-woocommerce/releases/tag/1.2.0",
+      "version": "1.3.0",
+      "release_url": "https://github.com/Open-WP-Club/local-pickup-woocommerce/releases/tag/1.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -433,9 +446,10 @@
       "stars": 1,
       "forks": 1,
       "featured": true,
-      "sha256": "a028bd5efec354c16db99ae162b263373cdc10f5b2d8cb7013a86be4e1fab683",
-      "requires": "6.5",
-      "requires_php": "7.4"
+      "sha256": "4a670f27c33db05d9f143bd3dd80dc807d18476e4ae3761d0aad54ddfc607fba",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "logo-link-wp",
@@ -443,8 +457,8 @@
       "type": "plugin",
       "description": "Customize your site logo's clicks: left-click goes to the homepage, right-click opens a menu that links to your media assets or any custom URL.",
       "repo_url": "https://github.com/Open-WP-Club/logo-link-wp",
-      "version": "1.3.1",
-      "release_url": "https://github.com/Open-WP-Club/logo-link-wp/releases/tag/1.3.1",
+      "version": "1.4.0",
+      "release_url": "https://github.com/Open-WP-Club/logo-link-wp/releases/tag/1.4.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -455,8 +469,8 @@
       "stars": 1,
       "forks": 0,
       "featured": false,
-      "sha256": "98375b1d6e3cd57ba55707f39c1655cd05aff3d86c5023e392238151117cb42c",
-      "requires": "6.0",
+      "sha256": "06acea92b4e40cfadef4ac369319efb974155c33de3b1ed902e7d39f0a910638",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -514,8 +528,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that automatically generates beautiful SVG OpenGraph images for social media sharing.",
       "repo_url": "https://github.com/Open-WP-Club/opengraph-svg-generator-wp",
-      "version": "1.5.1",
-      "release_url": "https://github.com/Open-WP-Club/opengraph-svg-generator-wp/releases/tag/1.5.1",
+      "version": "1.6.0",
+      "release_url": "https://github.com/Open-WP-Club/opengraph-svg-generator-wp/releases/tag/1.6.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -529,8 +543,8 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "3ca6431fde7c11caea90a7046c5730c75e6dac3e0e45f5e7e8c57c8e5c75006b",
-      "requires": "6.0",
+      "sha256": "17394a614abee32a700e9e4c33322c3bb1f0a5244cd378a8a1464da636b24af6",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -559,8 +573,8 @@
       "type": "plugin",
       "description": "Cancels WooCommerce orders automatically after a set number of failed payment attempts. Works with the official WooCommerce Stripe Gateway and Payment Plugins for Stripe.",
       "repo_url": "https://github.com/Open-WP-Club/order-payment-limiter-woo",
-      "version": "1.0.1",
-      "release_url": "https://github.com/Open-WP-Club/order-payment-limiter-woo/releases/tag/1.0.1",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/order-payment-limiter-woo/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -574,10 +588,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "701c87c683ddcb6d52344179ddacab81408bcadf5b3097b08cc61e2dca7a6e0b",
-      "requires": "5.0",
+      "sha256": "45b5fddcd97fa26cb92b6aaeaab9136a2486618f01fadbec2adff07bfa35ae58",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "order-printing-woocommerce",
@@ -585,8 +599,8 @@
       "type": "plugin",
       "description": "Print WooCommerce orders as clean A4 PDF documents directly from the admin panel.",
       "repo_url": "https://github.com/Open-WP-Club/order-printing-woocommerce",
-      "version": "1.3.1",
-      "release_url": "https://github.com/Open-WP-Club/order-printing-woocommerce/releases/tag/1.3.1",
+      "version": "1.4.0",
+      "release_url": "https://github.com/Open-WP-Club/order-printing-woocommerce/releases/tag/1.4.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -599,8 +613,8 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "ddd06299cb729d2fed91f485289f12a1bf2b529823e1abe57cc4328e3398f890",
-      "requires": "6.0",
+      "sha256": "0420c9ea597270f3598e2992735e875fc121018bfd47466d4474e4f95278f360",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -610,8 +624,8 @@
       "type": "plugin",
       "description": "Shows colour-coded payment and shipping method badges when an administrator opens a WooCommerce order. Works with your existing gateways; HPOS compatible.",
       "repo_url": "https://github.com/Open-WP-Club/payment-method-highlighter-for-wooCommerce",
-      "version": "1.4.0",
-      "release_url": "https://github.com/Open-WP-Club/payment-method-highlighter-for-wooCommerce/releases/tag/1.4.0",
+      "version": "1.5.0",
+      "release_url": "https://github.com/Open-WP-Club/payment-method-highlighter-for-wooCommerce/releases/tag/1.5.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -623,10 +637,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "aee5476aaf008ebad55333de356782641316b528264c57c4a449c2b91f40903e",
-      "requires": "6.5",
-      "tested": "7.0",
-      "requires_php": "7.4"
+      "sha256": "cfb4316d33c3be34f068b1e756ce730d1c3d2d7a60a00159753b32ae70afd3d1",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "phone-order-woo",
@@ -634,8 +648,8 @@
       "type": "plugin",
       "description": "Quick WooCommerce orders with just a phone number: a Gutenberg block built on the Interactivity API, customer matching, guest orders and an analytics dashboard.",
       "repo_url": "https://github.com/Open-WP-Club/phone-order-woo",
-      "version": "2.0.2",
-      "release_url": "https://github.com/Open-WP-Club/phone-order-woo/releases/tag/2.0.2",
+      "version": "2.1.0",
+      "release_url": "https://github.com/Open-WP-Club/phone-order-woo/releases/tag/2.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -649,10 +663,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "ea71e9021d0004a10bbc23cd7ba2afc1ef499fe3268e2930e11963c406fe4afc",
+      "sha256": "2e2d48b9d3aaf3d6fb87b1a0c62a177d5ee00efe5397ff5a0a3bf2ee1548cb25",
       "requires": "6.9",
       "tested": "7.1.4",
-      "requires_php": "8.0"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "plugin-hub",
@@ -660,8 +674,8 @@
       "type": "plugin",
       "description": "Install, update and roll back Open WP Club plugins and MU plugins from their GitHub releases, right in the WordPress admin, with optional automatic updates.",
       "repo_url": "https://github.com/Open-WP-Club/plugin-hub",
-      "version": "1.9.0",
-      "release_url": "https://github.com/Open-WP-Club/plugin-hub/releases/tag/1.9.0",
+      "version": "1.10.0",
+      "release_url": "https://github.com/Open-WP-Club/plugin-hub/releases/tag/1.10.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -674,8 +688,8 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "ba639387f6464c683666289d30af5c60a915b2bc09c453e15c856476c2c1c3a0",
-      "requires": "6.5",
+      "sha256": "611f1dae47490fe55f9c06f897b22c6dc685c4e9831015dd492e3322a8e6614d",
+      "requires": "6.8",
       "tested": "7.2",
       "requires_php": "8.2"
     },
@@ -685,8 +699,8 @@
       "type": "plugin",
       "description": "A WordPress plugin to display a GitHub organization as a plugin catalog. Each repository becomes a separate page with README content, statistics, and a link to GitHub.",
       "repo_url": "https://github.com/Open-WP-Club/plugins-showcase-wp",
-      "version": "1.1.2",
-      "release_url": "https://github.com/Open-WP-Club/plugins-showcase-wp/releases/tag/1.1.2",
+      "version": "1.1.3",
+      "release_url": "https://github.com/Open-WP-Club/plugins-showcase-wp/releases/tag/1.1.3",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -698,8 +712,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "0219e7fa4ab022f02b9c5ff0164ede898c23c836fb23666258fc9c7cf94be19e",
-      "tested": "7.1.4"
+      "sha256": "4ef513a764480c4c0c548dee979e239513707e83224f955abeff3bf480c788d0",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "Priority-Processing-WooCommerce",
@@ -707,8 +723,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that adds a priority processing and express shipping option to WooCommerce checkout, allowing customers to pay an additional fee for faster order handling.",
       "repo_url": "https://github.com/Open-WP-Club/Priority-Processing-WooCommerce",
-      "version": "1.10.0",
-      "release_url": "https://github.com/Open-WP-Club/Priority-Processing-WooCommerce/releases/tag/1.10.0",
+      "version": "1.11.0",
+      "release_url": "https://github.com/Open-WP-Club/Priority-Processing-WooCommerce/releases/tag/1.11.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -722,10 +738,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "b669cd4e1282ff2d0e519540dff807291023b552a1d1d81c5817c2b7c4c28a30",
+      "sha256": "5978329a733a7f78e4369555acb87680ca5564f7c5ae9bf735f14186fb1fc568",
       "requires": "6.9",
       "tested": "7.2",
-      "requires_php": "8.1"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "product-health-check-woocommerce",
@@ -733,8 +749,8 @@
       "type": "plugin",
       "description": "A WordPress plugin that scans your WooCommerce products for common data issues and displays them in a clean admin dashboard.",
       "repo_url": "https://github.com/Open-WP-Club/product-health-check-woocommerce",
-      "version": "1.2.1",
-      "release_url": "https://github.com/Open-WP-Club/product-health-check-woocommerce/releases/tag/1.2.1",
+      "version": "1.2.2",
+      "release_url": "https://github.com/Open-WP-Club/product-health-check-woocommerce/releases/tag/1.2.2",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -747,10 +763,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "8bb86487d898f53cd387b890b6771e6c0b638140b473c970a707c31223229d85",
-      "requires": "5.8",
+      "sha256": "67862100cb761f67132fd885ae6b8f2d64927c664c555e42df2182f9043ce85a",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "PurgeKit",
@@ -758,8 +774,8 @@
       "type": "plugin",
       "description": "One control centre for every cache layer on a WordPress site. PurgeKit notices when your site changes, purges your cache plugin, host cache, Varnish and CDN in the right order (inside to outside), then warms the cache again.",
       "repo_url": "https://github.com/Open-WP-Club/PurgeKit",
-      "version": "0.7.2",
-      "release_url": "https://github.com/Open-WP-Club/PurgeKit/releases/tag/0.7.2",
+      "version": "0.8.0",
+      "release_url": "https://github.com/Open-WP-Club/PurgeKit/releases/tag/0.8.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -773,9 +789,9 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "5bdb85e6f650aab346146fb551fa93d6f018c9aeb2bf1da515e75c3eca15c2e6",
-      "requires": "6.6",
-      "tested": "7.1",
+      "sha256": "c9e5384f78cc7f53c0d14a51a7e51e5bf6ea5af17de70e344eec1851071d4cd2",
+      "requires": "6.8",
+      "tested": "7.1.4",
       "requires_php": "8.2"
     },
     {
@@ -784,8 +800,8 @@
       "type": "plugin",
       "description": "Fills empty Rank Math SEO fields from WooCommerce products, categories and tags and from WordPress pages and media, with bulk sync and cleanup of what it wrote.",
       "repo_url": "https://github.com/Open-WP-Club/rank-math-automation-wp",
-      "version": "0.0.8",
-      "release_url": "https://github.com/Open-WP-Club/rank-math-automation-wp/releases/tag/0.0.8",
+      "version": "0.1.0",
+      "release_url": "https://github.com/Open-WP-Club/rank-math-automation-wp/releases/tag/0.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -798,8 +814,8 @@
       "stars": 1,
       "forks": 0,
       "featured": true,
-      "sha256": "df8a1e451ad5568333cdb9a17d6c1cfdf427213f1f7717ba9e16603dada0b6cc",
-      "requires": "6.4",
+      "sha256": "442a4967eab8114d2b09c45d2fe3eca60c0b7b48fe7dcc6831e3c3b2d93b78d0",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -809,8 +825,8 @@
       "type": "plugin",
       "description": "Build your resume in the WordPress admin and show it on any page or post with the [wp_resume] shortcode.",
       "repo_url": "https://github.com/Open-WP-Club/resume-builder",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/resume-builder/releases/tag/1.1.0",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/resume-builder/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -822,10 +838,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "2610590f033ddcbfabe4c8032b8572e447b1efc0fe8548b0c50c105a4a72d70d",
-      "requires": "6.0",
+      "sha256": "d6644b5c5bc78b6527df5559e7856f5f27a3ff5c7e4150c3a51f5968d434098b",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "security-checker",
@@ -854,8 +870,8 @@
       "type": "plugin",
       "description": "Generates and manages WooCommerce SKUs: bulk generation with custom patterns, variation SKUs, validation and cleanup tools, and GTIN support. HPOS compatible.",
       "repo_url": "https://github.com/Open-WP-Club/sku-auto-woocommerce",
-      "version": "2.2.4",
-      "release_url": "https://github.com/Open-WP-Club/sku-auto-woocommerce/releases/tag/2.2.4",
+      "version": "2.3.0",
+      "release_url": "https://github.com/Open-WP-Club/sku-auto-woocommerce/releases/tag/2.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -869,8 +885,8 @@
       "stars": 1,
       "forks": 0,
       "featured": false,
-      "sha256": "0a4f759f1337f1f9b02e1542075d9c6aaa5a57b5bff40fc75d42fab52902ffab",
-      "requires": "6.7",
+      "sha256": "27ef1254c384a91ce2ff2dc677513e46bf10e0850676aa249b724222e872c9a4",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -880,8 +896,8 @@
       "type": "plugin",
       "description": "Export WooCommerce products filtered by SKU, ID, category, tag, attribute, stock status or product type: SKUs alone or with title, price and stock, in the delimiter you need.",
       "repo_url": "https://github.com/Open-WP-Club/smart-product-export-woo",
-      "version": "1.1.1",
-      "release_url": "https://github.com/Open-WP-Club/smart-product-export-woo/releases/tag/1.1.1",
+      "version": "1.1.2",
+      "release_url": "https://github.com/Open-WP-Club/smart-product-export-woo/releases/tag/1.1.2",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -895,10 +911,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "7e2797e45116a9905dcf5f6af27fddc22dfc5b014ee5cc990b87b53791560c95",
-      "requires": "5.8",
+      "sha256": "58e69f06d1c9d94f59ee27aae6273b7dfaacbd8ad771297996388311f018be92",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "spam-user-detective-wp",
@@ -906,8 +922,8 @@
       "type": "plugin",
       "description": "Spam and bot user detection plugin for WordPress and WooCommerce that helps you identify, manage, and remove suspicious user accounts while protecting legitimate users.",
       "repo_url": "https://github.com/Open-WP-Club/spam-user-detective-wp",
-      "version": "1.5.8",
-      "release_url": "https://github.com/Open-WP-Club/spam-user-detective-wp/releases/tag/1.5.8",
+      "version": "1.6.0",
+      "release_url": "https://github.com/Open-WP-Club/spam-user-detective-wp/releases/tag/1.6.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -920,10 +936,10 @@
       "stars": 1,
       "forks": 0,
       "featured": false,
-      "sha256": "8f25dd9b17122ae953d371001e4723a92b7370f00aa5599efe35921f82fe9fa1",
-      "requires": "5.0",
+      "sha256": "00dfba970eac415f317267fb06506f4c3a929f929c4ca5cc13945ae6ac0c3e70",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "StageGuard",
@@ -931,8 +947,8 @@
       "type": "plugin",
       "description": "Marks a WordPress site as staging and keeps it safe: staging banner, Coming Soon mode, no search indexing, caught emails, plugin deactivation and IP or password protection.",
       "repo_url": "https://github.com/Open-WP-Club/StageGuard",
-      "version": "1.1.2",
-      "release_url": "https://github.com/Open-WP-Club/StageGuard/releases/tag/1.1.2",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/StageGuard/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -944,10 +960,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "843c0275d1397cfc7acf67067ae6ce89070a0bcf56ec7c2893c926139c83aba9",
-      "requires": "6.4",
+      "sha256": "345e7537d76a6c3aa253ebcdbb5aaaf8b36db322f14c814fdaf53a3d51660cc9",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "8.1"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "static-export-wp",
@@ -955,8 +971,8 @@
       "type": "plugin",
       "description": "Export your WordPress site as static HTML files. Crawls every page like a browser and saves a complete static copy with all referenced assets.",
       "repo_url": "https://github.com/Open-WP-Club/static-export-wp",
-      "version": "1.1.2",
-      "release_url": "https://github.com/Open-WP-Club/static-export-wp/releases/tag/1.1.2",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/static-export-wp/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -970,8 +986,8 @@
       "stars": 2,
       "forks": 0,
       "featured": true,
-      "sha256": "ab8e2586a672a7edfb558616a8cabd4522db2aa1cfd0752b72f426d7f298ed5b",
-      "requires": "6.4",
+      "sha256": "743bf90c8d6d84d379c7f453b41e37627ce71326f9741f7f1c29dc6ab54f2b04",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.3"
     },
@@ -1021,8 +1037,8 @@
       "type": "plugin",
       "description": "Two Gutenberg blocks that show WooCommerce categories, tags, brands and attributes as a responsive card grid or as hero-style showcase panels.",
       "repo_url": "https://github.com/Open-WP-Club/taxonomy-showcase-WooCommerce",
-      "version": "1.2.4",
-      "release_url": "https://github.com/Open-WP-Club/taxonomy-showcase-WooCommerce/releases/tag/1.2.4",
+      "version": "1.3.0",
+      "release_url": "https://github.com/Open-WP-Club/taxonomy-showcase-WooCommerce/releases/tag/1.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1035,10 +1051,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "e18d18f4c88520eff3825b98cfe0f9eae0d2154c3dae9062df893f49a1a324e1",
-      "requires": "6.3",
+      "sha256": "48e2ccad7b38db189c2e49c0a3132c7d194e1d9563f1a71247e7aad6ba5cfcb7",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "8.0"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "team-manager-wordPress",
@@ -1046,8 +1062,8 @@
       "type": "plugin",
       "description": "WordPress plugin to manage and display your team members on your website. This plugin allows you to create and manage team members, organize them by departments, and display them in a responsive grid layout.",
       "repo_url": "https://github.com/Open-WP-Club/team-manager-wordPress",
-      "version": "3.0.1",
-      "release_url": "https://github.com/Open-WP-Club/team-manager-wordPress/releases/tag/3.0.1",
+      "version": "3.1.0",
+      "release_url": "https://github.com/Open-WP-Club/team-manager-wordPress/releases/tag/3.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1060,7 +1076,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "9f42c6474d6277afb8262863240fe751e86831fcd2078badaa02f4d20245d411",
+      "sha256": "d3af43c3265ebae688e0d3a11e2530327056707457dd9a086412f801d4609892",
       "requires": "6.9",
       "tested": "7.1.4",
       "requires_php": "8.3"
@@ -1071,8 +1087,8 @@
       "type": "plugin",
       "description": "GDPR-compliant WordPress plugin for user self-deletion with country-based data retention periods for legal and tax compliance.",
       "repo_url": "https://github.com/Open-WP-Club/User-Self-Delete",
-      "version": "2.1.1",
-      "release_url": "https://github.com/Open-WP-Club/User-Self-Delete/releases/tag/2.1.1",
+      "version": "2.1.2",
+      "release_url": "https://github.com/Open-WP-Club/User-Self-Delete/releases/tag/2.1.2",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1085,8 +1101,8 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "5ab6297b0d2ab6b66ac9c373beb6d2d2e4006734a4f147218cf6da85773c1b76",
-      "requires": "6.4",
+      "sha256": "fa608f9f690857441a3f10fae195deb27a4cccfd4f069a5f88201559019586f2",
+      "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
     },
@@ -1096,8 +1112,8 @@
       "type": "plugin",
       "description": "Pre-orders for WooCommerce: require a promo code for selected products at checkout and auto-apply saved promo codes on later purchases.",
       "repo_url": "https://github.com/Open-WP-Club/WC-Pre-order",
-      "version": "0.1.1",
-      "release_url": "https://github.com/Open-WP-Club/WC-Pre-order/releases/tag/0.1.1",
+      "version": "0.2.0",
+      "release_url": "https://github.com/Open-WP-Club/WC-Pre-order/releases/tag/0.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1109,10 +1125,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "08215e4dd6c16d2151df1bde62eefc9109c171723c0d32da83f0e78d7b8aaf96",
-      "requires": "6.4",
+      "sha256": "d9d2b00772f7241e4e655e1c4b4dfc426768a972a3333b8a1dda7b32fb5f9bba",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "WooCommerce-Phone-Number-Validator",
@@ -1120,8 +1136,8 @@
       "type": "plugin",
       "description": "Validates phone numbers at WooCommerce checkout against country-specific patterns for 200+ countries, with custom regex, a test mode and bulk checks of existing customers.",
       "repo_url": "https://github.com/Open-WP-Club/WooCommerce-Phone-Number-Validator",
-      "version": "1.2.0",
-      "release_url": "https://github.com/Open-WP-Club/WooCommerce-Phone-Number-Validator/releases/tag/1.2.0",
+      "version": "1.3.0",
+      "release_url": "https://github.com/Open-WP-Club/WooCommerce-Phone-Number-Validator/releases/tag/1.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1134,10 +1150,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "4b0937a80b4d3c9631a152b2114ccd40b31ef51a0683b86d43ab57769996421d",
-      "requires": "6.0",
+      "sha256": "7a81f39005b385797a51765364591062634475ad572d467c8764f7bce074fb26",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "WP-File-Visibility-Manager",
@@ -1145,8 +1161,8 @@
       "type": "plugin",
       "description": "WordPress plugin that provides granular control over file access and visibility on your WordPress site. It allows administrators to protect specific file types and manage access through an intuitive admin interface.",
       "repo_url": "https://github.com/Open-WP-Club/WP-File-Visibility-Manager",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/WP-File-Visibility-Manager/releases/tag/1.1.0",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/WP-File-Visibility-Manager/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1159,8 +1175,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "cc1d959b411116fff55ca189ff985f0dae683bca7766beb6f95e65405fd6b446",
-      "tested": "7.1.4"
+      "sha256": "5082563307e1eeb6ca754d1e9ace9e624f433ad3d0901e4db74485096b2e0b3c",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "WP-Historical-Preservation-Mode",
@@ -1168,8 +1186,8 @@
       "type": "plugin",
       "description": "A lightweight WordPress plugin that helps preserve websites by disabling content modification capabilities while maintaining full read access to all areas of the WordPress admin.",
       "repo_url": "https://github.com/Open-WP-Club/WP-Historical-Preservation-Mode",
-      "version": "1.1.0",
-      "release_url": "https://github.com/Open-WP-Club/WP-Historical-Preservation-Mode/releases/tag/1.1.0",
+      "version": "1.2.0",
+      "release_url": "https://github.com/Open-WP-Club/WP-Historical-Preservation-Mode/releases/tag/1.2.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1182,10 +1200,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "48162ae3867ffdb4f39ae47276b7aff54e296452293a1265661402d702d6595a",
-      "requires": "6.0",
+      "sha256": "395f487b4104a2d3de37952a183a54da2358fb042d92fd47201b3d605550d028",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "wp-hopiday-card",
@@ -1193,8 +1211,8 @@
       "type": "plugin",
       "description": "Holiday message with an interactive calendar: visitors pick an order date and see when it ships and when it reaches a pickup point or their address. Banner, floating button or shortcode; Bulgarian and English.",
       "repo_url": "https://github.com/Open-WP-Club/wp-hopiday-card",
-      "version": "1.4.0",
-      "release_url": "https://github.com/Open-WP-Club/wp-hopiday-card/releases/tag/1.4.0",
+      "version": "1.5.0",
+      "release_url": "https://github.com/Open-WP-Club/wp-hopiday-card/releases/tag/1.5.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1208,7 +1226,7 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "86cdbbcd6f2c7017d21530fc80214d4e00e0e72443c9c04daf42dc7cc7a36152",
+      "sha256": "199c6554b947ef03214da1c56ef7111b5c125e9deabc51600849a28fe9adb07c",
       "requires": "6.8",
       "tested": "7.1.4",
       "requires_php": "8.2"
@@ -1219,8 +1237,8 @@
       "type": "plugin",
       "description": "WordPress plugin to manage and analyze internal linking in your WordPress website.",
       "repo_url": "https://github.com/Open-WP-Club/wp-internal-linking",
-      "version": "0.0.4",
-      "release_url": "https://github.com/Open-WP-Club/wp-internal-linking/releases/tag/0.0.4",
+      "version": "0.1.0",
+      "release_url": "https://github.com/Open-WP-Club/wp-internal-linking/releases/tag/0.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1232,10 +1250,10 @@
       "stars": 1,
       "forks": 0,
       "featured": false,
-      "sha256": "221c9ffce0d6291410f72d9d2d6be127ddbea38524ac2af448e5289352560fd5",
-      "requires": "6.0",
+      "sha256": "7ef2b592931ff5b072e22a09efa147fc4b875b34ff56738837671802febb407f",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "wp-sanitize",
@@ -1243,8 +1261,8 @@
       "type": "plugin",
       "description": "Sanitize emails, usernames, content, comments and WooCommerce orders on staging copies, in batches, so you can work with real data without exposing personal information.",
       "repo_url": "https://github.com/Open-WP-Club/wp-sanitize",
-      "version": "1.2.0",
-      "release_url": "https://github.com/Open-WP-Club/wp-sanitize/releases/tag/1.2.0",
+      "version": "1.3.0",
+      "release_url": "https://github.com/Open-WP-Club/wp-sanitize/releases/tag/1.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1257,10 +1275,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "5fbf0c460c92e6f4b71ba778388a49ffc7d08ea4799506dd4a24e51bacf29215",
-      "requires": "6.0",
+      "sha256": "05f83b1b899daf0d9e3b89f20845b9644cb2c4bef65865c9dcf2eebfefb976e2",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "wp-simple-order-history",
@@ -1268,8 +1286,8 @@
       "type": "plugin",
       "description": "A lightweight WordPress plugin that adds a purchase history tab to WooCommerce My Account page, allowing customers to view their order history and manage product reviews.",
       "repo_url": "https://github.com/Open-WP-Club/wp-simple-order-history",
-      "version": "1.0.1",
-      "release_url": "https://github.com/Open-WP-Club/wp-simple-order-history/releases/tag/1.0.1",
+      "version": "1.1.0",
+      "release_url": "https://github.com/Open-WP-Club/wp-simple-order-history/releases/tag/1.1.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1283,10 +1301,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "5d0ea7d0a408e2f14abd02ff69c730fcca21cbd79fe3bcb8255780102a31588d",
-      "requires": "5.8",
+      "sha256": "a8c66faa3ba387d803a4ca92eaabe30c230251a460ea280eb91af1e77d9d4e2f",
+      "requires": "6.8",
       "tested": "7.1.4",
-      "requires_php": "7.4"
+      "requires_php": "8.2"
     },
     {
       "repo_name": "WP-User-Blocking",
@@ -1294,8 +1312,8 @@
       "type": "plugin",
       "description": "WordPress plugin that allows administrators to restrict access to their website for specific users based on email addresses or IP addresses. It provides a customizable block message and offers features such as email export/import functionality and debug mode.",
       "repo_url": "https://github.com/Open-WP-Club/WP-User-Blocking",
-      "version": "1.2.0",
-      "release_url": "https://github.com/Open-WP-Club/WP-User-Blocking/releases/tag/1.2.0",
+      "version": "1.3.0",
+      "release_url": "https://github.com/Open-WP-Club/WP-User-Blocking/releases/tag/1.3.0",
       "platforms": [],
       "language": "PHP",
       "topics": [
@@ -1309,8 +1327,10 @@
       "stars": 0,
       "forks": 0,
       "featured": false,
-      "sha256": "15852ec84205f7cad561f515b54a17022d2b81963ceae7fe66acd687536b081c",
-      "tested": "7.1.4"
+      "sha256": "3934b4cc3792d47107391c3b8ee02f44111c3ad55f07f9ae83f0efb0d8db7f0a",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
     },
     {
       "repo_name": "wpfleet",
