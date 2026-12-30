@@ -1,0 +1,73 @@
+name: Quality
+
+# Reusable workflow: runs the Open WP Club quality checks (openwpclub/dev-tools)
+# on a plugin, the same checks its git hooks run before a commit and a push:
+# coding standard and security sniffs (PHPCS), static analysis (PHPStan), the
+# plugin header, the license, ABSPATH guards, secrets in the code and known
+# vulnerable dependencies. PHPUnit and the JavaScript tests run in the plugin's
+# own tests.yml. Call it from that file:
+#
+#   jobs:
+#     quality:
+#       uses: Open-WP-Club/.github/.github/workflows/quality.yml@main
+#
+# The plugin needs openwpclub/dev-tools in its composer.json require-dev and
+# its phpcs.xml.dist and phpstan.neon.dist (vendor/bin/owc-check --init).
+
+on:
+  workflow_call:
+    inputs:
+      php-version:
+        description: PHP version the checks run on.
+        required: false
+        type: string
+        default: '8.6'
+      skip:
+        description: Comma-separated owc-check checks not to run.
+        required: false
+        type: string
+        default: 'phpunit,js'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: Quality (PHPCS, PHPStan, security)
+    # A newer push to the same branch or pull request replaces the run.
+    concurrency:
+      group: quality-${{ github.repository }}-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ inputs.php-version }}
+          extensions: dom, libxml, mbstring
+          coverage: none
+          tools: composer
+
+      - name: Check that the plugin uses openwpclub/dev-tools
+        run: |
+          if ! grep -q '"openwpclub/dev-tools"' composer.json 2>/dev/null; then
+            echo "::error::Add openwpclub/dev-tools to composer.json require-dev: see https://github.com/Open-WP-Club/dev-tools#add-it-to-a-plugin"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        env:
+          OWC_NO_HOOKS: '1'
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run the checks
+        env:
+          SKIP: ${{ inputs.skip }}
+        run: vendor/bin/owc-check --ci --skip="$SKIP"
