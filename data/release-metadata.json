@@ -150,8 +150,8 @@
     "requires_php": "8.2"
   },
   "multi-store-sync-for-woocommerce": {
-    "tag": "6.3.1",
-    "requires": "5.8",
+    "tag": "6.3.4",
+    "requires": "6.8",
     "tested": "7.1.4",
     "requires_php": "8.3"
   },
@@ -240,7 +240,7 @@
     "requires_php": "8.3"
   },
   "taxonomy-showcase-WooCommerce": {
-    "tag": "1.3.0",
+    "tag": "1.4.2",
     "requires": "6.8",
     "tested": "7.1.4",
     "requires_php": "8.2"
