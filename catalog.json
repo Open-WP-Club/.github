@@ -183,6 +183,21 @@
       "requires_php": "8.2"
     },
     {
+      "repo_name": "dev-tools",
+      "display_name": "Dev Tools",
+      "type": "plugin",
+      "description": "Shared quality checks for Open WP Club plugins: coding standard, security sniffs, PHPStan, secret scanning and git hooks",
+      "repo_url": "https://github.com/Open-WP-Club/dev-tools",
+      "version": "N/A",
+      "release_url": "",
+      "platforms": [],
+      "language": "PHP",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "featured": false
+    },
+    {
       "repo_name": "disable-gutenberg-for-wp",
       "display_name": "Disable Gutenberg For WP",
       "type": "plugin",
