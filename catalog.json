@@ -583,6 +583,25 @@
       "featured": false
     },
     {
+      "repo_name": "order-codes-report-woocommerce",
+      "display_name": "Order Codes Report WooCommerce",
+      "type": "plugin",
+      "description": "Gives WooCommerce customers a spreadsheet of the product codes in each order (SKU, EAN, CN8 commodity code), by email and in My Account.",
+      "repo_url": "https://github.com/Open-WP-Club/order-codes-report-woocommerce",
+      "version": "0.3.0",
+      "release_url": "https://github.com/Open-WP-Club/order-codes-report-woocommerce/releases/tag/v0.3.0",
+      "platforms": [],
+      "language": "PHP",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "featured": false,
+      "sha256": "95ea8abc9e5bc72371f62b9e93ffcb9b8956eeb35cef8a0385e2a7d05a9e3a84",
+      "requires": "6.8",
+      "tested": "7.1.4",
+      "requires_php": "8.2"
+    },
+    {
       "repo_name": "order-payment-limiter-woo",
       "display_name": "Order Payment Limiter Woo",
       "type": "plugin",
